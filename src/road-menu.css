@@ -1,0 +1,232 @@
+/* Driver controls and the private roadbook. */
+
+/* Keep the right half of the frame open for the car. Avoid a GPU
+   backdrop-filter over the 3D viewport when switching between pages. */
+#overlay:is(.pause,.settings,.controls,.lobby,.duoFinish,.exitPair){
+ --gutter:max(var(--edge),calc(14px + env(safe-area-inset-left,0px)));
+ --space:clamp(15px,3.8vh,64px);
+ --extent:min(calc(100vw - var(--gutter)*2),clamp(330px,24.5vw,600px));
+ --text:clamp(15px,min(2.06vh,1.35vw),29px);
+ --row:clamp(40px,5.75vh,92px);
+ background:linear-gradient(180deg,#070e1647,transparent 23% 74%,#06090e52)
+}
+#overlay.wide:is(.settings,.controls,.lobby,.duoFinish,.exitPair){
+ --extent:min(calc(100vw - var(--gutter)*2),clamp(420px,34vw,735px));
+ --row:clamp(47px,7.23vh,115px);
+}
+#overlay:is(.pause,.settings.wide,.controls,.lobby,.duoFinish,.exitPair):not(.photo):before{
+ left:0;width:calc(var(--extent) + var(--gutter) + 22vw);
+ transform:none;clip-path:none;border:0;
+ background:linear-gradient(90deg,#090e12fa 0,#0a1015ef calc(100% - 25vw),#0b1115cc calc(100% - 18vw),transparent);
+}
+#overlay:is(.pause,.settings,.controls,.lobby,.duoFinish,.exitPair) .panel{
+ padding:calc(var(--space) + env(safe-area-inset-top,0px)) 0 calc(var(--space) + env(safe-area-inset-bottom,0px)) var(--gutter);
+ width:calc(var(--extent) + var(--gutter));font-size:var(--text);min-height:0;
+}
+#overlay:is(.pause,.settings,.controls,.lobby,.duoFinish,.exitPair) .panel .brand{
+ margin-bottom:var(--space);font-size:clamp(16px,min(1.34vw,2.4vh),32px);
+}
+#overlay:is(.pause,.settings,.controls,.lobby,.duoFinish,.exitPair) .panel h1{
+ font-size:clamp(30px,min(5vh,3.8vw),79px);letter-spacing:-.032em;
+ transform:skewX(-7deg);font-weight:640;line-height:1;
+}
+#overlay:is(.pause,.settings,.controls,.lobby,.duoFinish,.exitPair) .panel :is(nav,.stack){
+ margin-top:calc(var(--space)*.83);padding:0 0 3px;max-height:none;min-height:0;
+ scrollbar-width:thin;scrollbar-color:#ffffff30 transparent;touch-action:pan-y;
+}
+#overlay:is(.pause,.settings,.controls,.lobby,.duoFinish,.exitPair) .panel .row{
+ gap:.88em;padding:0 1.04em;min-height:var(--row);flex-shrink:0;
+ color:#f5f6f7;letter-spacing:.002em;font-size:var(--text);font-weight:430;
+ text-align:left;transition:background .16s ease,color .16s ease,border-color .16s ease;
+ border-left:3px solid transparent;
+}
+#overlay:is(.pause,.settings,.controls,.lobby,.duoFinish,.exitPair) .row:before{
+ left:1em;right:.4em;background:#d2dfec1c;
+}
+#overlay:is(.pause,.settings,.controls,.lobby,.duoFinish,.exitPair) .row:after{display:none}
+#overlay:is(.pause,.settings,.controls,.lobby,.duoFinish,.exitPair) .row>svg{
+ width:1.24em;height:1.24em;stroke-width:1.65;color:#c0c9d0
+}
+#overlay:is(.pause,.settings,.controls,.lobby,.duoFinish,.exitPair) .row:is(.selected,:focus-visible){
+ border-left-color:var(--gold);background:linear-gradient(90deg,#f5faff1d,#f5faff0e);color:white;
+}
+#overlay:is(.pause,.settings,.lobby,.duoFinish,.exitPair) .row.selected>svg{color:var(--gold)}
+#overlay:is(.pause,.lobby,.duoFinish,.exitPair) .row.selected{
+ background:#ffbe38;color:#131512;border-left-color:#ffbe38;font-weight:600;
+}
+#overlay:is(.pause,.lobby,.duoFinish,.exitPair) .row.selected :is(svg,.end){color:inherit}
+#overlay:is(.pause,.lobby,.duoFinish,.exitPair) .row.selected:before{display:none}
+#overlay.lobby .row.entry:not(.selected){color:var(--gold)}
+#overlay.lobby .panel .row.selected .end{color:inherit}
+#overlay:not(.photo) .hints{
+ font-size:clamp(13px,min(1.7vh,1.1vw),22px);text-transform:none;letter-spacing:.01em;
+ right:max(var(--edge),calc(10px + env(safe-area-inset-right,0px)));
+ bottom:max(var(--bottom),calc(8px + env(safe-area-inset-bottom,0px)));
+ text-shadow:0 1px 5px #030607;
+}
+#overlay:not(.photo) .hints kbd{font-weight:550;letter-spacing:0;border-color:#eeeeee9c;border-radius:4px;padding:.22em .55em}
+#overlay.settings .settingTabs{
+ display:flex;justify-content:space-between;width:100%;margin-top:calc(var(--space)*.65);
+ border-bottom:1px solid #e8f4ff40;gap:.12em;
+}
+#overlay.settings .settingTabs button{
+ position:relative;min-height:clamp(42px,5.8vh,79px);font-size:.92em;letter-spacing:.015em;
+ font-weight:520;color:#c3ccd2;padding:0 .4em;
+}
+#overlay.settings .settingTabs button[aria-pressed=true]{color:#ffcb60}
+#overlay.settings .settingTabs button[aria-pressed=true]:after{
+ content:"";position:absolute;bottom:-1px;height:3px;left:0;right:0;background:#ffbf35;
+}
+#overlay.settings .settingTabs button:focus-visible{outline-offset:-2px}
+#overlay.settings .panel nav.setList{margin-top:calc(var(--space)*.55)}
+#overlay.settings .panel .setList .row{padding:0 .25em 0 .76em;gap:.25em}
+#overlay.settings .row>span:first-child{margin-right:auto;white-space:normal;line-height:1.15}
+#overlay.settings .row .end.options{
+ margin:0;font:inherit;font-variant-numeric:tabular-nums;gap:0;letter-spacing:.005em;color:#ffcf77;
+}
+#overlay.settings .row .options b{font-weight:560;font-size:.95em;min-width:5.25em;text-align:center;white-space:normal}
+#overlay.settings .row .options svg{
+ margin:0;width:max(2.35em,40px);height:max(2.32em,40px);padding:max(.63em,11px);color:#e1e4e6;
+ stroke-width:1.9;pointer-events:auto;
+}
+#overlay.settings .row .options svg *{pointer-events:none}
+#overlay.settings .switch{
+ height:max(1.25em,21px);width:max(2.3em,39px);margin-right:.72em;background:#313d47;
+ box-shadow:inset 0 0 0 1px #e4edf853;border-radius:99px;position:relative;
+}
+#overlay.settings .switch:before{
+ content:"";position:absolute;height:calc(100% - 6px);top:3px;left:3px;
+ aspect-ratio:1;border-radius:50%;background:#c9d0d5;
+}
+#overlay.settings .row[aria-checked=true] .switch{background:#ffbf35;box-shadow:none}
+#overlay.settings .row[aria-checked=true] .switch:before{left:auto;right:3px;background:#1a1b18}
+#overlay.settings .row[aria-disabled=true]{color:#b4bdc4;background:transparent}
+#overlay.settings .disabledReason{color:#acb3bc;font-size:.84em;margin-right:.85em}
+#overlay.settings .soundLevel{cursor:pointer}
+#overlay.settings .soundLevel input{
+ flex:0 0 38%;appearance:none;min-width:0;width:38%;height:34px;
+ background:linear-gradient(90deg,#ffc14a var(--volume),#eef1f344 var(--volume)) center/100% 4px no-repeat;
+ cursor:pointer;touch-action:none;margin-right:.5em;
+}
+#overlay.settings .soundLevel input::-webkit-slider-thumb{
+ appearance:none;background:#fff;border-radius:50%;width:17px;height:17px;box-shadow:0 1px 6px #03070a55;
+}
+#overlay.settings .soundLevel input::-moz-range-thumb{background:#fff;border:none;border-radius:50%;width:17px;height:17px}
+#overlay.settings .soundLevel output{font-variant-numeric:tabular-nums;min-width:3.34em;text-align:right;color:#ffd17d;margin-right:.7em}
+#overlay.settings .optionHelp{color:#bfc9cf;font-size:.91em;line-height:1.45;margin:1.3em .86em 0;min-height:3em}
+#overlay .touchGuide>div{display:flex;padding:.91em .26em;border-top:1px solid #ffffff2a;gap:1em}
+#overlay .touchGuide svg{width:1.55em;height:1.55em;color:var(--gold)}
+#overlay .touchGuide b{font-weight:580}
+#overlay .touchGuide p,.driveNote,.driveMessage{margin:.33em 0 0;line-height:1.39;color:#c5cdd1;font-size:.94em}
+#overlay .driveNote{margin:1em .3em 1.1em}
+#overlay .driveNote:first-child{margin-top:0}
+#overlay .driveMessage{color:#ffc450;margin:.1em .3em .85em}
+.driveLead{font-size:1.2em;margin:.2em 0 .75em;font-weight:520}
+.driveTag{color:#c1ced4;display:block;font-size:.82em;letter-spacing:.125em;text-transform:uppercase;font-weight:550}
+#overlay .inviteBlock,#overlay .verifyDrive{display:flex;align-items:center;gap:1.02em;margin:.1em 0 1em}
+#overlay .inviteBlock .driveNote,#overlay .verifyDrive .driveNote{margin:.24em 0}
+#expiry{color:#ffcb60;font-variant-numeric:tabular-nums}
+#overlay .extraDuo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5em}
+#overlay.lobby .extraDuo .row{font-size:.92em;gap:.56em;padding-inline:.63em}
+#overlay.lobby .extraDuo .row:not(.selected){color:#c6cfd6}
+#overlay.lobby .row .end{color:#ffce73}
+#overlay .scan{display:block;width:clamp(144px,38%,204px);height:auto;flex-shrink:0;border-radius:4px}
+#overlay .pairCode,#overlay .roomCode{font-size:1.4em;font-weight:590;font-variant-numeric:tabular-nums;display:block;letter-spacing:.025em;white-space:nowrap;margin:.33em 0}
+#overlay .pairCode{font-size:2.6em;color:#ffca59;letter-spacing:.08em;margin:.1em .35em .1em 0}
+#driveCode,#inviteUrl{
+ font:inherit;font-weight:530;font-size:max(16px,1.22em);background:#d7e8f411;letter-spacing:.085em;
+ color:#fff;user-select:text;touch-action:manipulation;min-height:max(3em,48px);outline:0;
+ padding:.1em .72em 0;margin:.58em 0 .73em;border:1px solid #d5e0e85c;border-radius:4px;width:100%;
+ font-variant-numeric:tabular-nums;
+}
+#driveCode::placeholder{color:#b9c9d3a6}
+#driveCode:focus,#inviteUrl:focus{border:1px solid var(--gold);background:#030608c4}
+#inviteUrl{font-size:max(16px,.96em);letter-spacing:0}
+@media (hover:hover) and (pointer:fine){
+ #overlay.settings .settingTabs button:hover,#overlay.settings .row .options svg:hover{color:var(--gold);background:#fff1}
+}
+@media(pointer:coarse){
+ #overlay:not(.photo) .hints button[data-action="nextTab"]{display:none}
+ #overlay:not(.photo) .hints button{
+  font-size:14px;min-height:44px;background:#0d141aaf;text-shadow:none;
+  padding:0 1.2em;border-radius:6px;border:1px solid #fff4;letter-spacing:.012em;
+ }
+ #overlay:not(.photo) .hints button[data-action=back]{background:#e2ebf5;color:#11171c;border-color:transparent;font-weight:590}
+ #overlay:not(.photo) .hints{gap:.65em}
+}
+@media(max-width:750px) and (orientation:portrait){
+ #overlay:is(.pause,.settings,.controls,.lobby,.duoFinish,.exitPair) .panel{padding-bottom:calc(78px + env(safe-area-inset-bottom,0px))}
+ #overlay:is(.pause,.settings.wide,.controls,.lobby,.duoFinish,.exitPair):not(.photo):before{
+  width:100%;background:linear-gradient(103deg,#080e14f5,#0b141cde 72%,#0b141cc7)
+ }
+ #overlay:is(.pause,.settings,.controls,.lobby,.duoFinish,.exitPair){
+  --gutter:5vw;--extent:90vw;--space:clamp(14px,3vh,28px);--row:clamp(44px,6.14vh,68px);
+ }
+ #overlay.wide:is(.settings,.controls,.lobby,.duoFinish,.exitPair){--extent:90vw;--row:clamp(50px,7.9vh,76px)}
+ #overlay:is(.pause,.settings,.controls,.lobby,.duoFinish,.exitPair) .breadcrumb{display:none}
+ #overlay.settings .settingTabs button{padding:0 .17em}
+ #overlay.settings .row .options b{min-width:3.75em}
+ #overlay.settings .optionHelp{margin:.7em .5em 0}
+ #overlay .inviteBlock{flex-direction:column;text-align:center}
+ #overlay .scan{width:clamp(144px,23vh,180px)}
+ #overlay .inviteBlock .driveNote{margin:.25em .5em 0}
+ #overlay .roomCode{font-size:1.35em}
+}
+@media (max-height:550px){
+ #overlay:is(.pause,.settings,.controls,.lobby,.duoFinish,.exitPair){
+  --space:clamp(9px,3.4vh,18px);--text:14px;--gutter:max(3.2vw,calc(10px + env(safe-area-inset-left,0px)));
+  --extent:min(60vw,490px);--row:clamp(41px,11.38vh,56px);
+ }
+ #overlay.wide:is(.settings,.controls,.lobby,.duoFinish,.exitPair){--row:clamp(40px,11.82vh,57px);--extent:min(60vw,454px)}
+ #overlay:is(.pause,.settings,.controls,.lobby,.duoFinish,.exitPair) .panel .brand{display:none}
+ #overlay:is(.pause,.settings,.controls,.lobby,.duoFinish,.exitPair) .panel h1{font-size:clamp(19px,6.45vh,28px)}
+ #overlay.pause .panel nav:has(.row:nth-child(7)){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 1em;align-content:start}
+ #overlay.pause .panel nav .row{gap:.67em;padding-inline:.63em}
+ #overlay.pause .panel nav .row>.end{display:none}
+ #overlay:not(.photo) .hints{bottom:calc(9px + env(safe-area-inset-bottom,0px));right:max(12px,calc(8px + env(safe-area-inset-right,0px)))}
+ #overlay:not(.photo) .hints button{min-height:41px;padding:0 .95em}
+ #overlay.pause .hints{flex-direction:column-reverse;align-items:stretch}
+ #overlay.pause .hints button{justify-content:center;min-width:104px}
+ #overlay.settings .settingTabs{margin-top:3px}
+ #overlay.settings .settingTabs button{min-height:clamp(34px,10.48vh,47px);font-size:14px}
+ #overlay.settings .optionHelp{display:none}
+ #overlay.settings .panel nav.setList{margin-top:4px}
+ #overlay .driveNote{margin:.7em 0}
+ #overlay .inviteBlock{gap:1.1em;margin-bottom:.6em}
+ #overlay .scan{width:clamp(135px,35vh,155px)}
+ #overlay .pairCode{font-size:2.1em}
+}
+@media(max-height:550px){
+ #overlay.lobby .extraDuo .row{min-height:42px}
+ #overlay.lobby .lobbyBody>.driveNote:last-child{margin-bottom:0}
+}
+@media(max-height:550px) and (max-width:660px){
+ #overlay.pause{--extent:min(69vw,410px)}
+ #overlay.wide:is(.settings,.controls,.lobby,.duoFinish,.exitPair){--extent:calc(100vw - var(--gutter) - 117px - env(safe-area-inset-right,0px))}
+ #overlay .breadcrumb{display:none}
+ #overlay.pause .panel nav:has(.row:nth-child(7)){column-gap:4px}
+ #overlay:not(.photo) .hints button{min-width:80px;padding-inline:.6em}
+}
+@media(max-height:550px) and (max-width:500px){
+ #overlay:is(.pause,.settings,.controls,.lobby,.duoFinish,.exitPair),#overlay.wide:is(.settings,.controls,.lobby,.duoFinish,.exitPair){--extent:calc(100vw - var(--gutter)*2)}
+ #overlay:is(.pause,.settings,.controls,.lobby,.duoFinish,.exitPair) .panel{padding-bottom:61px}
+ #overlay:not(.photo) .hints{flex-direction:row}
+ #overlay .hints button{min-width:0}
+ #overlay.pause .panel nav:has(.row:nth-child(7)){display:flex}
+}
+
+
+@media (max-width:365px) {
+ #overlay.lobby .extraDuo .row{font-size:13px;gap:.42em}
+ #overlay.lobby .extraDuo .row svg{display:none}
+}
+@media (max-height:335px){
+ #overlay.settings .settingTabs button{min-height:31px}
+ #overlay.settings .panel nav.setList{padding-bottom:0}
+ #overlay.settings .panel .setList .row{min-height:39px}
+}
+@media (max-height:600px) and (orientation:portrait){
+ #overlay:is(.pause,.settings,.controls,.lobby) .panel .brand{display:none}
+ #overlay:is(.pause,.settings,.controls,.lobby) .panel h1{font-size:25px}
+ #overlay.settings .optionHelp{display:none}
+}

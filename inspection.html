@@ -1,0 +1,47 @@
+<!DOCTYPE html><html><head><style>body{margin:0}</style></head>
+<body><script type=module>
+import * as T from 'three'
+import {vehicleData,Motor,lineup} from './src/motor.js'
+const r=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true})
+document.body.append(r.domElement);r.setSize(innerWidth,innerHeight)
+let gl=r.getContext()
+console.log(gl.getParameter(gl.getExtension('WEBGL_debug_renderer_info').UNMASKED_RENDERER_WEBGL))
+const s=new T.Scene(), camera=new T.PerspectiveCamera(29,innerWidth/innerHeight,.02,500)
+const cube=new T.WebGLCubeRenderTarget(256,{generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter})
+const env=new T.Mesh(new T.SphereGeometry(80,48,32),new T.ShaderMaterial({side:T.BackSide,vertexShader:`
+varying vec3 p;
+void main(){p=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}
+`,fragmentShader:`
+varying vec3 p;
+void main(){
+vec3 n=normalize(p);float y=n.y;
+vec3 c=mix(vec3(.09,.105,.111),vec3(.76,.815,.9),smoothstep(.15,.55,y));
+c+=vec3(.98,.94,.87)*smoothstep(.12,.134,y)*(1.-smoothstep(.19,.215,y))*step(.07,abs(n.x));
+c+=vec3(.77,.71,.67)*smoothstep(.81,.825,abs(n.x))*smoothstep(-.4,.046,y);
+c+=.13*max(0.,-y);gl_FragColor=vec4(c,1.);}
+`}))
+s.add(env);new T.CubeCamera(.03,150,cube).update(r,s)
+s.remove(env)
+s.background=new T.Color(.17,.18,.19)
+const beads=await new T.TextureLoader().loadAsync('./surface/beads.png');beads.wrapS=beads.wrapT=T.RepeatWrapping
+const fields=await new T.TextureLoader().loadAsync('./surface/fields.png');fields.wrapS=fields.wrapT=T.RepeatWrapping
+const cm={fields:{value:fields},beads:{value:beads},probe:{value:cube.texture},dust:{value:1},damp:{value:1},rain:{value:0},tunnelHue:{value:new T.Vector3(1,.875,.782)},odometer:{value:0}}
+const lib=`
+const vec3 sun=vec3(-.74,.61,.279);
+const vec3 playerPos=vec3(0.),playerDir=vec3(0.,0.,-1.);
+const float forest=0.,under=0.;
+float sat(float v){return clamp(v,0.,1.);}
+uniform sampler2D fields;
+const vec3 keyLight=vec3(.68,.637,.59);
+vec3 ambientLight(vec3 n,vec3 p){return vec3(.51,.523,.578)+n.y*.18;}
+float surfaceLight(vec3 p,vec3 n){return 1.;}
+vec3 aerial(vec3 c,vec3 p){return c;}
+`
+const cars=await Promise.all(lineup.map(async(a,i)=>new Motor(await vehicleData(i),cm,lib,a.tint)))
+for(const car of cars)car.material.fragmentShader=car.material.fragmentShader.replace('aerial(color,P),tag','aerial(color,P),1.')
+window.inspect=(i,x,y,z,f=29,look=.67)=>{
+  s.clear();s.add(cars[i]);camera.position.set(x,y,z);camera.lookAt(0,look,0);camera.fov=f;camera.updateProjectionMatrix();r.render(s,camera)
+}
+window.inspect(0,0,2.1,5.47,24,1)
+window.ready=true
+</script></body></html>
