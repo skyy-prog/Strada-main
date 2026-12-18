@@ -2,7 +2,7 @@ import {climate} from './climate.js'
 import {stepCoat} from './patina.js'
 import {RailHistory} from './rails.js'
 import {resetRide} from './ride.js'
-import {lineup} from './motor.js'
+import {vehicleLineup} from './motor.js'
 import {clamp,heading,stageAt,STAGE,LENGTH} from './route.js'
 import {setup,resetChassis,setRatio,stepChassis,suspension} from './chassis.js'
 import {barrierContact,vehicleContact,mechanicalDamage,WRECK_DELTA_V} from './contact.js'
@@ -82,7 +82,7 @@ export class Drive {
     this.select(this.carId)
     this.updateTraffic(0)
   }
-  get car(){return lineup[this.carId]}
+  get car(){return vehicleLineup[this.carId]}
   get maxRPM(){return setup[this.carId].redline}
   get kmh(){return abs(this.vel)*3.6}
   get timing(){return this.runTime+this.penalty}

@@ -16,6 +16,17 @@ export const lineup = [
   {name:'Falco R', year:'2026', type:'Naturally aspirated V10', power:702, weight:1430, speed:850, grip:1.16, edge:1.04, tint:1},
   {name:'Strale 82', year:'1982', type:'Turbocharged V6', power:362, weight:1150, speed:850, grip:.98, edge:.955, tint:3},
 ]
+export const BIKE_ID=lineup.length
+export const bike={name:'Veloce R',year:'2025',type:'998 cc inline-four superbike',
+  power:210,weight:200,speed:299,grip:1.18,edge:.43,tint:1}
+export const vehicleLineup=[...lineup,bike]
+export function vehiclePaint(prefs,id){
+  return id===BIKE_ID?prefs.bikePaint:prefs.paints[id]
+}
+export function setVehiclePaint(prefs,id,tint){
+  if(id===BIKE_ID)prefs.bikePaint=tint
+  else prefs.paints[id]=tint
+}
 export const colours=[
   ['Titanium','#626a76'],['Vermilion','#ab1e0a'],['Giallo','#f2a218'],['Alpine','#0e5148'],
   ['Porcelain','#d6d3cc'],['Midnight','#15191f'],['Riviera','#184e8a'],['Barolo','#6f1223'],

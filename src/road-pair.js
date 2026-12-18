@@ -1,6 +1,7 @@
 import {clamp,curve,LENGTH} from './route.js'
 import {receiveReaction} from './contact.js'
 import {designFor} from './livery.js'
+import {vehiclePaint} from './motor.js'
 
 const {abs,round,sin,cos,min,max,exp,PI}=Math
 const TAU=2*PI
@@ -145,7 +146,7 @@ export class RoadPair {
       this.scar.row[11]=q(clamp(s.time-this.scar.time,0,1.75))
       hits=[this.scar.row,...hits]
     }
-    const frame=[this.motion,stamp,id,p.paints[id],...order,q(s.d),q(s.l),q(s.vel),q(s.sideVel),
+    const frame=[this.motion,stamp,id,vehiclePaint(p,id),...order,q(s.d),q(s.l),q(s.vel),q(s.sideVel),
       q(wrap(s.yaw)),q(s.rot),q(s.steer),q(s.pitch),q(s.roll),q(s.heave),q(s.brakeLight||0),
       q(wrap(s.frontWheel)),q(wrap(s.rearWheel)),flags,this.life,this.ack,tyres,q(s.bodyWear),hits]
     if(this.motion===2)frame.push(runningState(s))

@@ -1,0 +1,1633 @@
+
+> strada-passosera@1.0.0 test
+> node --test --test-concurrency=1 tests/*.test.js
+
+TAP version 13
+# Subtest: All garage choices reuse both linked programs and retain independent wing controls
+ok 1 - All garage choices reuse both linked programs and retain independent wing controls
+  ---
+  duration_ms: 146.2178
+  type: 'test'
+  ...
+# Subtest: Only the Corsa player shell receives active aero, without any extra meshes or attributes
+ok 2 - Only the Corsa player shell receives active aero, without any extra meshes or attributes
+  ---
+  duration_ms: 15.3456
+  type: 'test'
+  ...
+# Subtest: Forward speed extends the stays, heavy braking tips the blade, and simulation time governs both
+ok 3 - Forward speed extends the stays, heavy braking tips the blade, and simulation time governs both
+  ---
+  duration_ms: 4.2099
+  type: 'test'
+  ...
+# Subtest: The foil, tip caps, lining and hinges stay connected and both pairs of steel pins stay seated
+ok 4 - The foil, tip caps, lining and hinges stay connected and both pairs of steel pins stay seated
+  ---
+  duration_ms: 113.107
+  type: 'test'
+  ...
+# Subtest: Front damage preserves lift, a crushed mount jams it, repair restores travel without touching the cache
+ok 5 - Front damage preserves lift, a crushed mount jams it, repair restores travel without touching the cache
+  ---
+  duration_ms: 316.2502
+  type: 'test'
+  ...
+# { kept: 16789, frames: 287, peak: 21080, average: 10646 }
+# Subtest: Woodrush, mica and deadfall include root sockets and bounded vertex data
+ok 6 - Woodrush, mica and deadfall include root sockets and bounded vertex data
+  ---
+  duration_ms: 9.483
+  type: 'test'
+  ...
+# Subtest: Nearby beds stay grounded and inside a bounded view selection as the lens turns
+ok 7 - Nearby beds stay grounded and inside a bounded view selection as the lens turns
+  ---
+  duration_ms: 677.9081
+  type: 'test'
+  ...
+# Subtest: parallel requests share a load, then release the inflated model package
+ok 8 - parallel requests share a load, then release the inflated model package
+  ---
+  duration_ms: 82.5662
+  type: 'test'
+  ...
+# Subtest: failures are not cached, corrupt lengths are rejected, raw data passes through
+ok 9 - failures are not cached, corrupt lengths are rejected, raw data passes through
+  ---
+  duration_ms: 12.6122
+  type: 'test'
+  ...
+# Subtest: Soil samples are bounded slopes with separate plant and mineral strata
+ok 10 - Soil samples are bounded slopes with separate plant and mineral strata
+  ---
+  duration_ms: 35.7171
+  type: 'test'
+  ...
+# Subtest: Left and right banks have continuous positions and shading normals on chunk joins
+ok 11 - Left and right banks have continuous positions and shading normals on chunk joins
+  ---
+  duration_ms: 592.8382
+  type: 'test'
+  ...
+# Subtest: Cabin photo positions preserve the focus plane of all three steering columns on a banked road
+ok 12 - Cabin photo positions preserve the focus plane of all three steering columns on a banked road
+  ---
+  duration_ms: 324.7553
+  type: 'test'
+  ...
+# Subtest: Pan limits apply only inside the car and gestures cannot move the eye through glass
+ok 13 - Pan limits apply only inside the car and gestures cannot move the eye through glass
+  ---
+  duration_ms: 3.9491
+  type: 'test'
+  ...
+# Subtest: Looking left and right from the driver seat stays inside, glancing back clears the body and returns
+ok 14 - Looking left and right from the driver seat stays inside, glancing back clears the body and returns
+  ---
+  duration_ms: 7.0671
+  type: 'test'
+  ...
+# Subtest: The Strale lever follows the H plate even for an automatic two-gear downshift
+not ok 15 - The Strale lever follows the H plate even for an automatic two-gear downshift
+  ---
+  duration_ms: 89.2823
+  type: 'test'
+  location: 'C:\\Users\\2024\\Downloads\\Strada-main\\tests\\cabin-views.test.js:98:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    1 !== 3
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 3
+  actual: 1
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Users/2024/Downloads/Strada-main/tests/cabin-views.test.js:122:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: Pedals follow the actual reverse and brake requests, and the forward selectors remain in Drive
+ok 16 - Pedals follow the actual reverse and brake requests, and the forward selectors remain in Drive
+  ---
+  duration_ms: 15.2467
+  type: 'test'
+  ...
+# Subtest: The compartment light tracks steering, the pedal box, camera cuts and sun angle in body coordinates
+ok 17 - The compartment light tracks steering, the pedal box, camera cuts and sun angle in body coordinates
+  ---
+  duration_ms: 31.5529
+  type: 'test'
+  ...
+# Subtest: Each player mesh separates four brake assemblies while traffic keeps a single body
+ok 18 - Each player mesh separates four brake assemblies while traffic keeps a single body
+  ---
+  duration_ms: 71.5037
+  type: 'test'
+  ...
+# Subtest: Brake positions follow steering and impact camber without spinning or contaminating the cache
+ok 19 - Brake positions follow steering and impact camber without spinning or contaminating the cache
+  ---
+  duration_ms: 1071.9769
+  type: 'test'
+  ...
+# Subtest: Wheel travel, steering geometry and a bent upright remain independent through a repair
+ok 20 - Wheel travel, steering geometry and a bent upright remain independent through a repair
+  ---
+  duration_ms: 151.732
+  type: 'test'
+  ...
+# Subtest: All 12 corners burst independently. No duplicate event, lost casing memory or broken repair
+ok 21 - All 12 corners burst independently. No duplicate event, lost casing memory or broken repair
+  ---
+  duration_ms: 68.5129
+  type: 'test'
+  ...
+# Subtest: A flat loses pressure before rolling fatigue ruptures it. Parking interrupts flex damage.
+ok 22 - A flat loses pressure before rolling fatigue ruptures it. Parking interrupts flex damage.
+  ---
+  duration_ms: 58.062
+  type: 'test'
+  ...
+# Subtest: Tread heat needs sustained sliding work and cools between slides
+ok 23 - Tread heat needs sustained sliding work and cools between slides
+  ---
+  duration_ms: 36.1909
+  type: 'test'
+  ...
+# Subtest: One-sided steel abrasion has no effect on the far side or during a slide entirely on asphalt
+ok 24 - One-sided steel abrasion has no effect on the far side or during a slide entirely on asphalt
+  ---
+  duration_ms: 22.9676
+  type: 'test'
+  ...
+# Subtest: Rapid strikes at a real barrier can rupture a tyre without writing a synthetic damage value
+ok 25 - Rapid strikes at a real barrier can rupture a tyre without writing a synthetic damage value
+  ---
+  duration_ms: 67.1058
+  type: 'test'
+  ...
+# Subtest: The pressure pop pans to the right tyre and reduces with remaining pressure
+ok 26 - The pressure pop pans to the right tyre and reduces with remaining pressure
+  ---
+  duration_ms: 0.9521
+  type: 'test'
+  ...
+# Subtest: Corsa 6S omits only triangles screened for the entire chase volume
+ok 27 - Corsa 6S omits only triangles screened for the entire chase volume
+  ---
+  duration_ms: 687.3379
+  type: 'test'
+  ...
+# Subtest: Falco R omits only triangles screened for the entire chase volume
+ok 28 - Falco R omits only triangles screened for the entire chase volume
+  ---
+  duration_ms: 500.0846
+  type: 'test'
+  ...
+# Subtest: Strale 82 omits only triangles screened for the entire chase volume
+ok 29 - Strale 82 omits only triangles screened for the entire chase volume
+  ---
+  duration_ms: 658.8967
+  type: 'test'
+  ...
+# Subtest: Compact indices are scoped to one main draw and preserve wheel, brake and wing identities
+ok 30 - Compact indices are scoped to one main draw and preserve wheel, brake and wing identities
+  ---
+  duration_ms: 32.6112
+  type: 'test'
+  ...
+# Subtest: Camera cuts, clipping, front views, active damage and other passes retain the complete shell
+ok 31 - Camera cuts, clipping, front views, active damage and other passes retain the complete shell
+  ---
+  duration_ms: 47.3313
+  type: 'test'
+  ...
+# Subtest: Mismatched exports and lite cars stay full, and source disposal releases one cached index buffer
+ok 32 - Mismatched exports and lite cars stay full, and source disposal releases one cached index buffer
+  ---
+  duration_ms: 21.7257
+  type: 'test'
+  ...
+# Subtest: A live PanelDamage keeps all attributes, restores full geometry on impact and resumes after repair
+ok 33 - A live PanelDamage keeps all attributes, restores full geometry on impact and resumes after repair
+  ---
+  duration_ms: 533.1831
+  type: 'test'
+  ...
+# Subtest: Corsa 6S uses finite indexed cabin geometry, complete control tags and a bounded triangle count
+ok 34 - Corsa 6S uses finite indexed cabin geometry, complete control tags and a bounded triangle count
+  ---
+  duration_ms: 181.4171
+  type: 'test'
+  ...
+# Subtest: Falco R uses finite indexed cabin geometry, complete control tags and a bounded triangle count
+ok 35 - Falco R uses finite indexed cabin geometry, complete control tags and a bounded triangle count
+  ---
+  duration_ms: 186.4377
+  type: 'test'
+  ...
+# Subtest: Strale 82 uses finite indexed cabin geometry, complete control tags and a bounded triangle count
+ok 36 - Strale 82 uses finite indexed cabin geometry, complete control tags and a bounded triangle count
+  ---
+  duration_ms: 249.6792
+  type: 'test'
+  ...
+# Subtest: Main upholstery, twill and veneer panels retain their material scale across the dashboard
+ok 37 - Main upholstery, twill and veneer panels retain their material scale across the dashboard
+  ---
+  duration_ms: 187.3488
+  type: 'test'
+  ...
+# Subtest: The Strale fascia is a continuous veneered return across the passenger side
+ok 38 - The Strale fascia is a continuous veneered return across the passenger side
+  ---
+  duration_ms: 141.6367
+  type: 'test'
+  ...
+# Subtest: Falco vents retain clear outer lips and the tilt control beside the door shoulder
+ok 39 - Falco vents retain clear outer lips and the tilt control beside the door shoulder
+  ---
+  duration_ms: 116.0406
+  type: 'test'
+  ...
+# Subtest: Corsa mirror sockets leave the full tweeter grille clear from the driver
+ok 40 - Corsa mirror sockets leave the full tweeter grille clear from the driver
+  ---
+  duration_ms: 177.9199
+  type: 'test'
+  ...
+# Subtest: Both wing mirrors face the driver and clear the pillar and arm across the glass
+ok 41 - Both wing mirrors face the driver and clear the pillar and arm across the glass
+  ---
+  duration_ms: 511.9146
+  type: 'test'
+  ...
+# Subtest: Both seats have interior coverage, door pulls and a visible selector, and pedals clear the wheel
+ok 42 - Both seats have interior coverage, door pulls and a visible selector, and pedals clear the wheel
+  ---
+  duration_ms: 360.2014
+  type: 'test'
+  ...
+# Subtest: All pedals pivot through their full travel without passing through the heel mat or kick panel
+ok 43 - All pedals pivot through their full travel without passing through the heel mat or kick panel
+  ---
+  duration_ms: 50.3747
+  type: 'test'
+  ...
+# Subtest: The Strale shift rod passes through the physical H gate throughout upshifts and downshifts
+ok 44 - The Strale shift rod passes through the physical H gate throughout upshifts and downshifts
+  ---
+  duration_ms: 16.9208
+  type: 'test'
+  ...
+# Subtest: Mechanical needles follow rotor temperatures, engine speed and speed units
+ok 45 - Mechanical needles follow rotor temperatures, engine speed and speed units
+  ---
+  duration_ms: 8.032
+  type: 'test'
+  ...
+# Subtest: Each gauge hand is centred on its barrel, with the Corsa numerals clear of the swept tips
+ok 46 - Each gauge hand is centred on its barrel, with the Corsa numerals clear of the swept tips
+  ---
+  duration_ms: 32.3419
+  type: 'test'
+  ...
+# Subtest: Manual upshifts and downshifts move opposite paddle levers and return to rest
+ok 47 - Manual upshifts and downshifts move opposite paddle levers and return to rest
+  ---
+  duration_ms: 23.536
+  type: 'test'
+  ...
+# Subtest: Both hands meet the shaped wheel across its full range without a lock transition pop
+ok 48 - Both hands meet the shaped wheel across its full range without a lock transition pop
+  ---
+  duration_ms: 64.8627
+  type: 'test'
+  ...
+# Subtest: Index and little finger grips follow the packed rim through flat sections and corners
+ok 49 - Index and little finger grips follow the packed rim through flat sections and corners
+  ---
+  duration_ms: 145.6443
+  type: 'test'
+  ...
+# Subtest: Each thumb and palm share one sealed surface after position quantisation
+ok 50 - Each thumb and palm share one sealed surface after position quantisation
+  ---
+  duration_ms: 315.9692
+  type: 'test'
+  ...
+# Subtest: Both wrist closures wrap under the palms without crossing the knuckle material seam
+ok 51 - Both wrist closures wrap under the palms without crossing the knuckle material seam
+  ---
+  duration_ms: 15.6284
+  type: 'test'
+  ...
+# Subtest: Rounded thumb pads meet the rim on both sides of each steering wheel
+ok 52 - Rounded thumb pads meet the rim on both sides of each steering wheel
+  ---
+  duration_ms: 206.1146
+  type: 'test'
+  ...
+# Subtest: Both finger pads follow the column levers at rest, half stroke and full shift
+ok 53 - Both finger pads follow the column levers at rest, half stroke and full shift
+  ---
+  duration_ms: 893.3715
+  type: 'test'
+  ...
+# Subtest: The rolled horn pad, enamel badge and key caps remain legible on a close seated view
+ok 54 - The rolled horn pad, enamel badge and key caps remain legible on a close seated view
+  ---
+  duration_ms: 940.5905
+  type: 'test'
+  ...
+# Subtest: The whole Falco shift guide clears the suede from driver and close instrument positions
+ok 55 - The whole Falco shift guide clears the suede from driver and close instrument positions
+  ---
+  duration_ms: 574.1671
+  type: 'test'
+  ...
+# Subtest: Swept wiper hardware follows the curved glass and the leading edge matches the wet mask
+ok 56 - Swept wiper hardware follows the curved glass and the leading edge matches the wet mask
+  ---
+  duration_ms: 108.5095
+  type: 'test'
+  ...
+# Subtest: Auxiliary gauges, all four Falco labels and navigation clear their mounts as the driver moves
+ok 57 - Auxiliary gauges, all four Falco labels and navigation clear their mounts as the driver moves
+  ---
+  duration_ms: 3185.2544
+  type: 'test'
+  ...
+# Subtest: All three instrument faces use tabular figures and preserve the route lettering
+ok 58 - All three instrument faces use tabular figures and preserve the route lettering
+  ---
+  duration_ms: 5.7878
+  type: 'test'
+  ...
+# Subtest: Editable dial lettering has the same metrics as the live outline renderer
+ok 59 - Editable dial lettering has the same metrics as the live outline renderer
+  ---
+  duration_ms: 7.0205
+  type: 'test'
+  ...
+# Subtest: Three-digit speeds and the selected gear clear the adjacent graduations in both unit systems
+ok 60 - Three-digit speeds and the selected gear clear the adjacent graduations in both unit systems
+  ---
+  duration_ms: 69.0989
+  type: 'test'
+  ...
+# Subtest: Live navigation switches distance units near each section and displays the route finish
+ok 61 - Live navigation switches distance units near each section and displays the route finish
+  ---
+  duration_ms: 99.4169
+  type: 'test'
+  ...
+# Subtest: Real casing hinges, detached mirrors and distinct glass impacts follow exterior panel damage
+ok 62 - Real casing hinges, detached mirrors and distinct glass impacts follow exterior panel damage
+  ---
+  duration_ms: 467.6455
+  type: 'test'
+  ...
+# Subtest: One throttled rear view serves all mirrors and restores the main view even on a failed pass
+ok 63 - One throttled rear view serves all mirrors and restores the main view even on a failed pass
+  ---
+  duration_ms: 535.8073
+  type: 'test'
+  ...
+# Subtest: Driver view keeps the road, gauge centres and live mirrors visible from the actual mounted camera
+ok 64 - Driver view keeps the road, gauge centres and live mirrors visible from the actual mounted camera
+  ---
+  duration_ms: 2801.042
+  type: 'test'
+  ...
+# Subtest: Cockpit integration follows car pose, actual units, telemetry, rain phase, impact and repair
+ok 65 - Cockpit integration follows car pose, actual units, telemetry, rain phase, impact and repair
+  ---
+  duration_ms: 266.0797
+  type: 'test'
+  ...
+# Subtest: Sliding work abrades in the signed slip direction instead of crushing like a head-on impact
+ok 66 - Sliding work abrades in the signed slip direction instead of crushing like a head-on impact
+  ---
+  duration_ms: 36.0277
+  type: 'test'
+  ...
+# Subtest: A transferred component survey neither consumes a queued dent nor detaches a welded mirror
+ok 67 - A transferred component survey neither consumes a queued dent nor detaches a welded mirror
+  ---
+  duration_ms: 380.1989
+  type: 'test'
+  ...
+# Subtest: All nine shells retain independent window cracks, folding mirrors and complete breakaway plate assemblies
+ok 68 - All nine shells retain independent window cracks, folding mirrors and complete breakaway plate assemblies
+  ---
+  duration_ms: 484.991
+  type: 'test'
+  ...
+# Subtest: Independent trim failures survive worker fallback and pooled replacement, never late repair replies
+ok 69 - Independent trim failures survive worker fallback and pooled replacement, never late repair replies
+  ---
+  duration_ms: 285.1569
+  type: 'test'
+  ...
+# Subtest: The original separated mirror and plate independently tumble, freeze, settle and clear at repair
+ok 70 - The original separated mirror and plate independently tumble, freeze, settle and clear at repair
+  ---
+  duration_ms: 958.8684
+  type: 'test'
+  ...
+# Subtest: Low-energy wrecks vent, concentrated catastrophic intrusion ignites once and scorches the local shell
+ok 71 - Low-energy wrecks vent, concentrated catastrophic intrusion ignites once and scorches the local shell
+  ---
+  duration_ms: 311.7906
+  type: 'test'
+  ...
+# Subtest: A moving corner wreck sheds cooling smoke while the sustained flame follows the actual vent
+ok 72 - A moving corner wreck sheds cooling smoke while the sustained flame follows the actual vent
+  ---
+  duration_ms: 659.6911
+  type: 'test'
+  ...
+# Subtest: Paint stripping tracks measured panel strain and remains local after a second hit
+ok 73 - Paint stripping tracks measured panel strain and remains local after a second hit
+  ---
+  duration_ms: 97.3441
+  type: 'test'
+  ...
+# Subtest: A failed circuit can lose its actual lens in two stages without cutting metal or the other side
+ok 74 - A failed circuit can lose its actual lens in two stages without cutting metal or the other side
+  ---
+  duration_ms: 266.0989
+  type: 'test'
+  ...
+# Subtest: Glass slivers and twisted metal use their own drawn contours for sloped contact
+ok 75 - Glass slivers and twisted metal use their own drawn contours for sloped contact
+  ---
+  duration_ms: 516.8047
+  type: 'test'
+  ...
+# Subtest: A moderate puncture follows the live pressure sample, including repeated paused frames
+ok 76 - A moderate puncture follows the live pressure sample, including repeated paused frames
+  ---
+  duration_ms: 579.6866
+  type: 'test'
+  ...
+# Subtest: Pressure loss, persistent oil smoke and broken tread follow the damaged corner through stops and repair
+ok 77 - Pressure loss, persistent oil smoke and broken tread follow the damaged corner through stops and repair
+  ---
+  duration_ms: 391.0734
+  type: 'test'
+  ...
+# Subtest: Race rivals keep damage through player repair and clear at their own mechanical repair, including while culled
+ok 78 - Race rivals keep damage through player repair and clear at their own mechanical repair, including while culled
+  ---
+  duration_ms: 436.2189
+  type: 'test'
+  ...
+# Subtest: Autonomous race contacts dent actors within a two-car frame budget and skip offscreen simulation
+ok 79 - Autonomous race contacts dent actors within a two-car frame budget and skip offscreen simulation
+  ---
+  duration_ms: 447.6209
+  type: 'test'
+  ...
+# Subtest: Load-time shader variants match live full and traffic bodies while retaining independent uniforms
+ok 80 - Load-time shader variants match live full and traffic bodies while retaining independent uniforms
+  ---
+  duration_ms: 7.8974
+  type: 'test'
+  ...
+# Subtest: Sparse buffer updates preserve every changed vertex across adjacent strikes and a pending repair
+ok 81 - Sparse buffer updates preserve every changed vertex across adjacent strikes and a pending repair
+  ---
+  duration_ms: 1127.3732
+  type: 'test'
+  ...
+# Subtest: Prepared model transfers are shared, but dents, incident epochs and registration mounts are per actor
+ok 82 - Prepared model transfers are shared, but dents, incident epochs and registration mounts are per actor
+  ---
+  duration_ms: 851.9338
+  type: 'test'
+  ...
+# Subtest: A missing prepared model falls back exactly once and ignores its stale survey
+ok 83 - A missing prepared model falls back exactly once and ignores its stale survey
+  ---
+  duration_ms: 318.2916
+  type: 'test'
+  ...
+# Subtest: Worker tickets reject an older same-car reply and recover an out-of-order transfer once
+ok 84 - Worker tickets reject an older same-car reply and recover an out-of-order transfer once
+  ---
+  duration_ms: 283.4606
+  type: 'test'
+  ...
+# Subtest: A burst with no panel collision folds real rubber, casts tread strips only once and repairs fully
+ok 85 - A burst with no panel collision folds real rubber, casts tread strips only once and repairs fully
+  ---
+  duration_ms: 1023.9773
+  type: 'test'
+  ...
+# Subtest: Both streams carry water downhill from the surveyed mountain pools
+ok 86 - Both streams carry water downhill from the surveyed mountain pools
+  ---
+  duration_ms: 31.7193
+  type: 'test'
+  ...
+# Subtest: Adjoining stream meshes share their entire edge, normal and current field
+ok 87 - Adjoining stream meshes share their entire edge, normal and current field
+  ---
+  duration_ms: 859.6704
+  type: 'test'
+  ...
+# Subtest: The mountain relief keeps the detailed survey heights within 16 mm
+ok 88 - The mountain relief keeps the detailed survey heights within 16 mm
+  ---
+  duration_ms: 85.754
+  type: 'test'
+  ...
+# Subtest: Approaching and receding terrain stretch past the full dissolve at every setting
+ok 89 - Approaching and receding terrain stretch past the full dissolve at every setting
+  ---
+  duration_ms: 45.5057
+  type: 'test'
+  ...
+# Subtest: Contact frames scale with impulse, stay finite and extend along a sliding rail
+ok 90 - Contact frames scale with impulse, stay finite and extend along a sliding rail
+  ---
+  duration_ms: 7.2076
+  type: 'test'
+  ...
+# Subtest: All shell variants deform locally, preserve shared buffers and repair byte-for-byte
+ok 91 - All shell variants deform locally, preserve shared buffers and repair byte-for-byte
+  ---
+  duration_ms: 1294.6552
+  type: 'test'
+  ...
+# Subtest: A direct strike crushes the ends without unbounded drift after repeated contacts
+ok 92 - A direct strike crushes the ends without unbounded drift after repeated contacts
+  ---
+  duration_ms: 304.0748
+  type: 'test'
+  ...
+# Subtest: A damaged front corner keeps its camber during steering and realigns after repair
+ok 93 - A damaged front corner keeps its camber during steering and realigns after repair
+  ---
+  duration_ms: 46.7437
+  type: 'test'
+  ...
+# Subtest: A real two-body impact drives both meshes, pauses, sheds debris, and clears on recovery
+ok 94 - A real two-body impact drives both meshes, pauses, sheds debris, and clears on recovery
+  ---
+  duration_ms: 1052.666
+  type: 'test'
+  ...
+# Subtest: A repair invalidates late worker replies, and fallback resumes the last committed deformation
+ok 95 - A repair invalidates late worker replies, and fallback resumes the last committed deformation
+  ---
+  duration_ms: 459.3494
+  type: 'test'
+  ...
+# Subtest: Damage and bent hubs survive a traffic pool swap, including a snapshot delivered while detached
+ok 96 - Damage and bent hubs survive a traffic pool swap, including a snapshot delivered while detached
+  ---
+  duration_ms: 344.0172
+  type: 'test'
+  ...
+# Subtest: Camera culling restores the same damaged actor and permanently releases expired traffic
+ok 97 - Camera culling restores the same damaged actor and permanently releases expired traffic
+  ---
+  duration_ms: 372.2005
+  type: 'test'
+  ...
+# Subtest: Repeated strikes distinguish contact locations and reset on route jumps or rewind
+ok 98 - Repeated strikes distinguish contact locations and reset on route jumps or rewind
+  ---
+  duration_ms: 368.0718
+  type: 'test'
+  ...
+# Subtest: Fragment contact follows a crushed bumper on each Blender shell and restores on repair
+ok 99 - Fragment contact follows a crushed bumper on each Blender shell and restores on repair
+  ---
+  duration_ms: 205.8316
+  type: 'test'
+  ...
+# Subtest: A metal strike produces directional secondary sparks without retriggering fire
+ok 100 - A metal strike produces directional secondary sparks without retriggering fire
+  ---
+  duration_ms: 332.8851
+  type: 'test'
+  ...
+# Subtest: Arc projection is independent of flight height on steep, banked and curved roads
+ok 101 - Arc projection is independent of flight height on steep, banked and curved roads
+  ---
+  duration_ms: 14.8541
+  type: 'test'
+  ...
+# Subtest: Drag and gravity compose over arbitrary substeps, including buoyancy and zero drag
+ok 102 - Drag and gravity compose over arbitrary substeps, including buoyancy and zero drag
+  ---
+  duration_ms: 1.409
+  type: 'test'
+  ...
+# Subtest: Steel and timber rails allow high and low trajectories and block the actual posts
+ok 103 - Steel and timber rails allow high and low trajectories and block the actual posts
+  ---
+  duration_ms: 6.8598
+  type: 'test'
+  ...
+# Subtest: Kerbs, viaduct edges, tunnel walls and arched vaults follow the road survey
+ok 104 - Kerbs, viaduct edges, tunnel walls and arched vaults follow the road survey
+  ---
+  duration_ms: 2.2794
+  type: 'test'
+  ...
+# Subtest: A tumbling fragment comes to rest on its lowest corner along the local incline
+ok 105 - A tumbling fragment comes to rest on its lowest corner along the local incline
+  ---
+  duration_ms: 20.3182
+  type: 'test'
+  ...
+# Subtest: Swept moving body deflects chips by relative speed and handles end-to-end tunnelling
+ok 106 - Swept moving body deflects chips by relative speed and handles end-to-end tunnelling
+  ---
+  duration_ms: 8.1104
+  type: 'test'
+  ...
+# Subtest: Rolling tyre kicks settled chips while fragments under the clear centre pass untouched
+ok 107 - Rolling tyre kicks settled chips while fragments under the clear centre pass untouched
+  ---
+  duration_ms: 2.801
+  type: 'test'
+  ...
+# Subtest: The velocity of the contact patch includes yaw and signed reverse motion
+ok 108 - The velocity of the contact patch includes yaw and signed reverse motion
+  ---
+  duration_ms: 1.7721
+  type: 'test'
+  ...
+# Subtest: A rotating rear quarter strikes an otherwise stationary chip
+ok 109 - A rotating rear quarter strikes an otherwise stationary chip
+  ---
+  duration_ms: 2.4925
+  type: 'test'
+  ...
+# Subtest: Metal settles against the roof surface and drops free when the vehicle moves away
+ok 110 - Metal settles against the roof surface and drops free when the vehicle moves away
+  ---
+  duration_ms: 11.7983
+  type: 'test'
+  ...
+# Subtest: Estate, crossover and van use their taller roof and bonnet instead of the donor cap
+ok 111 - Estate, crossover and van use their taller roof and bonnet instead of the donor cap
+  ---
+  duration_ms: 2.8543
+  type: 'test'
+  ...
+# Subtest: Each main lamp is a local, accumulating failure on all nine Blender shells
+ok 112 - Each main lamp is a local, accumulating failure on all nine Blender shells
+  ---
+  duration_ms: 184.424
+  type: 'test'
+  ...
+# Subtest: Centre, high stop and low running lights retain their own damage zones
+ok 113 - Centre, high stop and low running lights retain their own damage zones
+  ---
+  duration_ms: 2.5341
+  type: 'test'
+  ...
+# Subtest: A weaker follow-up blow worsens the fault without making the crack jump
+ok 114 - A weaker follow-up blow worsens the fault without making the crack jump
+  ---
+  duration_ms: 2.0252
+  type: 'test'
+  ...
+# Subtest: Late snapshots, worker fallback and a pooled Motor cannot resurrect a dead cluster
+ok 115 - Late snapshots, worker fallback and a pooled Motor cannot resurrect a dead cluster
+  ---
+  duration_ms: 515.9318
+  type: 'test'
+  ...
+# Subtest: Intermittent losses agree across body, road and mirror, freeze on pause and respect reduced motion
+ok 116 - Intermittent losses agree across body, road and mirror, freeze on pause and respect reduced motion
+  ---
+  duration_ms: 3.5389
+  type: 'test'
+  ...
+# Subtest: A parked chassis stays quiet on a grade and cannot reverse through the start
+ok 117 - A parked chassis stays quiet on a grade and cannot reverse through the start
+  ---
+  duration_ms: 97.1672
+  type: 'test'
+  ...
+# Subtest: All three powertrains launch, shift and load their rear suspension differently
+ok 118 - All three powertrains launch, shift and load their rear suspension differently
+  ---
+  duration_ms: 147.8756
+  type: 'test'
+  ...
+# Subtest: ABS preserves direction and wet tires require more distance on the same road
+ok 119 - ABS preserves direction and wet tires require more distance on the same road
+  ---
+  duration_ms: 193.6192
+  type: 'test'
+  ...
+# Subtest: Brake hold selects reverse and throttle brings the gearbox back to first
+ok 120 - Brake hold selects reverse and throttle brings the gearbox back to first
+  ---
+  duration_ms: 52.9808
+  type: 'test'
+  ...
+# Subtest: Speed changes steering lock and a short handbrake slide can be caught
+ok 121 - Speed changes steering lock and a short handbrake slide can be caught
+  ---
+  duration_ms: 44.8518
+  type: 'test'
+  ...
+# Subtest: Rail glances shed less momentum and report the correct side and contact frame
+ok 122 - Rail glances shed less momentum and report the correct side and contact frame
+  ---
+  duration_ms: 9.218
+  type: 'test'
+  ...
+# Subtest: Offset car collisions conserve world momentum, dissipate energy and affect both bodies
+ok 123 - Offset car collisions conserve world momentum, dissipate energy and affect both bodies
+  ---
+  duration_ms: 6.7306
+  type: 'test'
+  ...
+# Subtest: A seeded sample of oblique contacts neither adds energy nor loses linear momentum
+ok 124 - A seeded sample of oblique contacts neither adds energy nor loses linear momentum
+  ---
+  duration_ms: 187.6763
+  type: 'test'
+  ...
+# Subtest: A moving head-on crash never swaps lanes, and the repaired car can drive away
+ok 125 - A moving head-on crash never swaps lanes, and the repaired car can drive away
+  ---
+  duration_ms: 376.5382
+  type: 'test'
+  ...
+# Subtest: Trial hits, wreck recovery and voluntary repair charge the intended penalties once
+ok 126 - Trial hits, wreck recovery and voluntary repair charge the intended penalties once
+  ---
+  duration_ms: 20.1071
+  type: 'test'
+  ...
+# Subtest: A trial needs steering, starts with throttle and stops timing at the finish
+ok 127 - A trial needs steering, starts with throttle and stops timing at the finish
+  ---
+  duration_ms: 171.9012
+  type: 'test'
+  ...
+# Subtest: Following traffic queues behind a stopped vehicle without touching it
+ok 128 - Following traffic queues behind a stopped vehicle without touching it
+  ---
+  duration_ms: 520.0398
+  type: 'test'
+  ...
+# Subtest: Traffic responds to a stationary wreck independently of the player
+ok 129 - Traffic responds to a stationary wreck independently of the player
+  ---
+  duration_ms: 87.2457
+  type: 'test'
+  ...
+# Subtest: Changing cars preserves motion and transfers no damage to the new body
+ok 130 - Changing cars preserves motion and transfers no damage to the new body
+  ---
+  duration_ms: 14.9713
+  type: 'test'
+  ...
+# Subtest: The critical threshold bypasses a weaker hit cooldown and only fires once
+ok 131 - The critical threshold bypasses a weaker hit cooldown and only fires once
+  ---
+  duration_ms: 2.9458
+  type: 'test'
+  ...
+# Subtest: Frame grouping preserves the 120 Hz physics and repeatable steering response
+ok 132 - Frame grouping preserves the 120 Hz physics and repeatable steering response
+  ---
+  duration_ms: 121.633
+  type: 'test'
+  ...
+# Subtest: Rapid changes to all controls keep body motion finite and inside the road corridor
+ok 133 - Rapid changes to all controls keep body motion finite and inside the road corridor
+  ---
+  duration_ms: 649.0637
+  type: 'test'
+  ...
+# Subtest: Cruise completes all six wet sectors in the Corsa 6S on an empty road
+ok 134 - Cruise completes all six wet sectors in the Corsa 6S on an empty road
+  ---
+  duration_ms: 3522.5998
+  type: 'test'
+  ...
+# Subtest: Cruise completes all six wet sectors in the Corsa 6S with two-way traffic
+ok 135 - Cruise completes all six wet sectors in the Corsa 6S with two-way traffic
+  ---
+  duration_ms: 6181.2348
+  type: 'test'
+  ...
+# Subtest: Cruise completes all six wet sectors in the Falco R on an empty road
+ok 136 - Cruise completes all six wet sectors in the Falco R on an empty road
+  ---
+  duration_ms: 2833.284
+  type: 'test'
+  ...
+# Subtest: Cruise completes all six wet sectors in the Falco R with two-way traffic
+ok 137 - Cruise completes all six wet sectors in the Falco R with two-way traffic
+  ---
+  duration_ms: 7089.3201
+  type: 'test'
+  ...
+# Subtest: Cruise completes all six wet sectors in the Strale 82 on an empty road
+ok 138 - Cruise completes all six wet sectors in the Strale 82 on an empty road
+  ---
+  duration_ms: 5419.3706
+  type: 'test'
+  ...
+# Subtest: Cruise completes all six wet sectors in the Strale 82 with two-way traffic
+ok 139 - Cruise completes all six wet sectors in the Strale 82 with two-way traffic
+  ---
+  duration_ms: 9984.279
+  type: 'test'
+  ...
+# Subtest: Wheel impulses survive a short bridge crossing and leave quiet asphalt quiet
+ok 140 - Wheel impulses survive a short bridge crossing and leave quiet asphalt quiet
+  ---
+  duration_ms: 17.6726
+  type: 'test'
+  ...
+# Subtest: Detaching, permission failure and changing to a controller with no actuator are safe
+ok 141 - Detaching, permission failure and changing to a controller with no actuator are safe
+  ---
+  duration_ms: 2.7535
+  type: 'test'
+  ...
+# Subtest: Controller feedback is opt-in. Keyboard, touch and menus can all take over.
+ok 142 - Controller feedback is opt-in. Keyboard, touch and menus can all take over.
+  ---
+  duration_ms: 4.5819
+  type: 'test'
+  ...
+# Subtest: Manual quality advances optical and geometric distance independently of the automatic pixel budget
+ok 143 - Manual quality advances optical and geometric distance independently of the automatic pixel budget
+  ---
+  duration_ms: 15.7562
+  type: 'test'
+  ...
+# Subtest: Adaptive resolution remains responsive on a pixel-capped Retina display
+ok 144 - Adaptive resolution remains responsive on a pixel-capped Retina display
+  ---
+  duration_ms: 1.2725
+  type: 'test'
+  ...
+# Subtest: Worker retains the visible corridor plus at least one full chunk in both directions
+ok 145 - Worker retains the visible corridor plus at least one full chunk in both directions
+  ---
+  duration_ms: 9.7807
+  type: 'test'
+  ...
+# Subtest: The outer bank reaches the water before the last survey edge, including forest and tunnel approaches
+ok 146 - The outer bank reaches the water before the last survey edge, including forest and tunnel approaches
+  ---
+  duration_ms: 441.3815
+  type: 'test'
+  ...
+# Subtest: Independent deposits reflect the affected tyres, dry out in cover and clear under the next rain front
+ok 147 - Independent deposits reflect the affected tyres, dry out in cover and clear under the next rain front
+  ---
+  duration_ms: 82.065
+  type: 'test'
+  ...
+# Subtest: Stationary moisture, exposed paint, grit and dust are bounded and stable at different step sizes
+ok 148 - Stationary moisture, exposed paint, grit and dust are bounded and stable at different step sizes
+  ---
+  duration_ms: 107.7787
+  type: 'test'
+  ...
+# Subtest: All four drilled brake surfaces, and no unrelated steel parts, are eligible for incandescence
+ok 149 - All four drilled brake surfaces, and no unrelated steel parts, are eligible for incandescence
+  ---
+  duration_ms: 141.2947
+  type: 'test'
+  ...
+# Subtest: Rear linkage damage communicates the mechanical stop back to the aero integrator
+ok 150 - Rear linkage damage communicates the mechanical stop back to the aero integrator
+  ---
+  duration_ms: 653.3937
+  type: 'test'
+  ...
+# Subtest: Touring cars, crossovers and light vans keep the collision footprint and appear in both streams
+ok 151 - Touring cars, crossovers and light vans keep the collision footprint and appear in both streams
+  ---
+  duration_ms: 93.8092
+  type: 'test'
+  ...
+# Subtest: Traffic caching is indexed by the body shell and independent of the physics class
+ok 152 - Traffic caching is indexed by the body shell and independent of the physics class
+  ---
+  duration_ms: 1.0794
+  type: 'test'
+  ...
+# Subtest: Tyre flex uses the shared full material and cannot select the shell, calipers or traffic
+ok 153 - Tyre flex uses the shared full material and cannot select the shell, calipers or traffic
+  ---
+  duration_ms: 45.5168
+  type: 'test'
+  ...
+# Subtest: Load transfers continuously across both axles and parked pressures survive reset and car changes
+ok 154 - Load transfers continuously across both axles and parked pressures survive reset and car changes
+  ---
+  duration_ms: 40.4113
+  type: 'test'
+  ...
+# Subtest: Mirrored and steered casings keep a flat contact patch, open channels and a rigid bead at all phases
+ok 155 - Mirrored and steered casings keep a flat contact patch, open channels and a rigid bead at all phases
+  ---
+  duration_ms: 271.6338
+  type: 'test'
+  ...
+# Subtest: Sidewall, shoulder and contact normals follow local surface tangents
+ok 156 - Sidewall, shoulder and contact normals follow local surface tangents
+  ---
+  duration_ms: 18.2347
+  type: 'test'
+  ...
+# Subtest: A bent upright changes contact immediately, preserves triangle winding and fully realigns on repair
+ok 157 - A bent upright changes contact immediately, preserves triangle winding and fully realigns on repair
+  ---
+  duration_ms: 916.2857
+  type: 'test'
+  ...
+# Subtest: Four loaded contacts follow road crown and grade and discard stale samples after a route jump
+ok 158 - Four loaded contacts follow road crown and grade and discard stale samples after a route jump
+  ---
+  duration_ms: 77.0753
+  type: 'test'
+  ...
+# Subtest: The first four gears reach the requested speed ceilings
+ok 159 - The first four gears reach the requested speed ceilings
+  ---
+  duration_ms: 6.9251
+  type: 'test'
+  ...
+# Subtest: Paddles hold the chosen ratio, cut torque at redline and rev match on car 0
+ok 160 - Paddles hold the chosen ratio, cut torque at redline and rev match on car 0
+  ---
+  duration_ms: 197.7586
+  type: 'test'
+  ...
+# Subtest: Paddles hold the chosen ratio, cut torque at redline and rev match on car 1
+ok 161 - Paddles hold the chosen ratio, cut torque at redline and rev match on car 1
+  ---
+  duration_ms: 132.4299
+  type: 'test'
+  ...
+# Subtest: Paddles hold the chosen ratio, cut torque at redline and rev match on car 2
+ok 162 - Paddles hold the chosen ratio, cut torque at redline and rev match on car 2
+  ---
+  duration_ms: 111.9957
+  type: 'test'
+  ...
+# Subtest: A shift request only advances one gear and cruising takes over the transmission
+ok 163 - A shift request only advances one gear and cruising takes over the transmission
+  ---
+  duration_ms: 25.4704
+  type: 'test'
+  ...
+# Subtest: Auto-clutch returns to first, permits reverse and rejects requests during recovery
+ok 164 - Auto-clutch returns to first, permits reverse and rejects requests during recovery
+  ---
+  duration_ms: 36.7098
+  type: 'test'
+  ...
+# Subtest: Momentary looks smooth into the car, snap to rear and return from every view
+ok 165 - Momentary looks smooth into the car, snap to rear and return from every view
+  ---
+  duration_ms: 5.5349
+  type: 'test'
+  ...
+# Subtest: Side and rear camera positions respect both guardrails and stay below the tunnel vault
+ok 166 - Side and rear camera positions respect both guardrails and stay below the tunnel vault
+  ---
+  duration_ms: 411.0414
+  type: 'test'
+  ...
+# Subtest: Corsa 6S admits only bonded windows and follows the measured pane slopes
+ok 167 - Corsa 6S admits only bonded windows and follows the measured pane slopes
+  ---
+  duration_ms: 49.0037
+  type: 'test'
+  ...
+# Subtest: Corsa 6S gives the visor and both sides of the headrest real parallax through four separate panes
+ok 168 - Corsa 6S gives the visor and both sides of the headrest real parallax through four separate panes
+  ---
+  duration_ms: 55.8513
+  type: 'test'
+  ...
+# Subtest: Corsa 6S keeps both gloved hands on the actual cockpit rim through full lock and the sliding transition
+ok 169 - Corsa 6S keeps both gloved hands on the actual cockpit rim through full lock and the sliding transition
+  ---
+  duration_ms: 499.0642
+  type: 'test'
+  ...
+# Subtest: Corsa 6S keeps the column aligned with the first-person model and damage uniforms
+ok 170 - Corsa 6S keeps the column aligned with the first-person model and damage uniforms
+  ---
+  duration_ms: 29.7129
+  type: 'test'
+  ...
+# Subtest: Falco R admits only bonded windows and follows the measured pane slopes
+ok 171 - Falco R admits only bonded windows and follows the measured pane slopes
+  ---
+  duration_ms: 39.0986
+  type: 'test'
+  ...
+# Subtest: Falco R gives the visor and both sides of the headrest real parallax through four separate panes
+ok 172 - Falco R gives the visor and both sides of the headrest real parallax through four separate panes
+  ---
+  duration_ms: 6.0092
+  type: 'test'
+  ...
+# Subtest: Falco R keeps both gloved hands on the actual cockpit rim through full lock and the sliding transition
+ok 173 - Falco R keeps both gloved hands on the actual cockpit rim through full lock and the sliding transition
+  ---
+  duration_ms: 339.7372
+  type: 'test'
+  ...
+# Subtest: Falco R keeps the column aligned with the first-person model and damage uniforms
+ok 174 - Falco R keeps the column aligned with the first-person model and damage uniforms
+  ---
+  duration_ms: 10.8005
+  type: 'test'
+  ...
+# Subtest: Strale 82 admits only bonded windows and follows the measured pane slopes
+ok 175 - Strale 82 admits only bonded windows and follows the measured pane slopes
+  ---
+  duration_ms: 7.9251
+  type: 'test'
+  ...
+# Subtest: Strale 82 gives the visor and both sides of the headrest real parallax through four separate panes
+ok 176 - Strale 82 gives the visor and both sides of the headrest real parallax through four separate panes
+  ---
+  duration_ms: 6.2408
+  type: 'test'
+  ...
+# Subtest: Strale 82 keeps both gloved hands on the actual cockpit rim through full lock and the sliding transition
+ok 177 - Strale 82 keeps both gloved hands on the actual cockpit rim through full lock and the sliding transition
+  ---
+  duration_ms: 198.9623
+  type: 'test'
+  ...
+# Subtest: Strale 82 keeps the column aligned with the first-person model and damage uniforms
+ok 178 - Strale 82 keeps the column aligned with the first-person model and damage uniforms
+  ---
+  duration_ms: 5.6947
+  type: 'test'
+  ...
+# Subtest: Traffic and mirror geometry keep their original inexpensive glazing path
+ok 179 - Traffic and mirror geometry keep their original inexpensive glazing path
+  ---
+  duration_ms: 147.3917
+  type: 'test'
+  ...
+# Subtest: Packing excludes hidden crowns and preserves colour, source transforms and the padded frustum
+ok 180 - Packing excludes hidden crowns and preserves colour, source transforms and the padded frustum
+  ---
+  duration_ms: 28.0643
+  type: 'test'
+  ...
+# Subtest: Structural and twig streams overlap for the full dissolve and far trees keep their original buffer
+ok 181 - Structural and twig streams overlap for the full dissolve and far trees keep their original buffer
+  ---
+  duration_ms: 9.1097
+  type: 'test'
+  ...
+# Subtest: At distance the rail silhouette reuses only valid vertices from the complete surface
+ok 182 - At distance the rail silhouette reuses only valid vertices from the complete surface
+  ---
+  duration_ms: 1078.1202
+  type: 'test'
+  ...
+# Subtest: Reflection deadlines are bounded and recover immediately from a fast turn or a camera cut
+ok 183 - Reflection deadlines are bounded and recover immediately from a fast turn or a camera cut
+  ---
+  duration_ms: 4.3581
+  type: 'test'
+  ...
+# Subtest: Corsa 6S full exposes an emitter, convex glass and recessed metal at every projector
+ok 184 - Corsa 6S full exposes an emitter, convex glass and recessed metal at every projector
+  ---
+  duration_ms: 225.2828
+  type: 'test'
+  ...
+# Subtest: Corsa 6S full keeps front emitters small and handles their lenses separately from windscreen glass
+ok 185 - Corsa 6S full keeps front emitters small and handles their lenses separately from windscreen glass
+  ---
+  duration_ms: 72.4273
+  type: 'test'
+  ...
+# Subtest: Corsa 6S traffic exposes an emitter, convex glass and recessed metal at every projector
+ok 186 - Corsa 6S traffic exposes an emitter, convex glass and recessed metal at every projector
+  ---
+  duration_ms: 8.7558
+  type: 'test'
+  ...
+# Subtest: Corsa 6S traffic keeps front emitters small and handles their lenses separately from windscreen glass
+ok 187 - Corsa 6S traffic keeps front emitters small and handles their lenses separately from windscreen glass
+  ---
+  duration_ms: 2.7748
+  type: 'test'
+  ...
+# Subtest: Falco R full exposes an emitter, convex glass and recessed metal at every projector
+ok 188 - Falco R full exposes an emitter, convex glass and recessed metal at every projector
+  ---
+  duration_ms: 182.7966
+  type: 'test'
+  ...
+# Subtest: Falco R full keeps front emitters small and handles their lenses separately from windscreen glass
+ok 189 - Falco R full keeps front emitters small and handles their lenses separately from windscreen glass
+  ---
+  duration_ms: 62.9423
+  type: 'test'
+  ...
+# Subtest: Falco R traffic exposes an emitter, convex glass and recessed metal at every projector
+ok 190 - Falco R traffic exposes an emitter, convex glass and recessed metal at every projector
+  ---
+  duration_ms: 14.6029
+  type: 'test'
+  ...
+# Subtest: Falco R traffic keeps front emitters small and handles their lenses separately from windscreen glass
+ok 191 - Falco R traffic keeps front emitters small and handles their lenses separately from windscreen glass
+  ---
+  duration_ms: 3.1759
+  type: 'test'
+  ...
+# Subtest: Strale 82 full exposes an emitter, convex glass and recessed metal at every projector
+ok 192 - Strale 82 full exposes an emitter, convex glass and recessed metal at every projector
+  ---
+  duration_ms: 272.4663
+  type: 'test'
+  ...
+# Subtest: Strale 82 full keeps front emitters small and handles their lenses separately from windscreen glass
+ok 193 - Strale 82 full keeps front emitters small and handles their lenses separately from windscreen glass
+  ---
+  duration_ms: 39.9799
+  type: 'test'
+  ...
+# Subtest: Strale 82 traffic exposes an emitter, convex glass and recessed metal at every projector
+ok 194 - Strale 82 traffic exposes an emitter, convex glass and recessed metal at every projector
+  ---
+  duration_ms: 8.4201
+  type: 'test'
+  ...
+# Subtest: Strale 82 traffic keeps front emitters small and handles their lenses separately from windscreen glass
+ok 195 - Strale 82 traffic keeps front emitters small and handles their lenses separately from windscreen glass
+  ---
+  duration_ms: 1.6198
+  type: 'test'
+  ...
+# Subtest: Impact dilation preserves 120 Hz physics and gives the correct wall-clock countdown
+ok 196 - Impact dilation preserves 120 Hz physics and gives the correct wall-clock countdown
+  ---
+  duration_ms: 348.5907
+  type: 'test'
+  ...
+# Subtest: Time trials, subcritical contacts and disabled cameras never dilate time
+ok 197 - Time trials, subcritical contacts and disabled cameras never dilate time
+  ---
+  duration_ms: 2.6168
+  type: 'test'
+  ...
+# Subtest: Heavy impact orbit and high photographic angles stay inside road and vault dimensions
+ok 198 - Heavy impact orbit and high photographic angles stay inside road and vault dimensions
+  ---
+  duration_ms: 479.4661
+  type: 'test'
+  ...
+# Subtest: Touch focus preserves orbit and zoom at the one/two-finger handoff
+ok 199 - Touch focus preserves orbit and zoom at the one/two-finger handoff
+  ---
+  duration_ms: 1.6071
+  type: 'test'
+  ...
+# Subtest: The shoreline and every contour are finite, connected and continuous at all 300 survey boundaries
+ok 200 - The shoreline and every contour are finite, connected and continuous at all 300 survey boundaries
+  ---
+  duration_ms: 867.4832
+  type: 'test'
+  ...
+# Subtest: Each model has the correct scale, needle and red zone in both units
+ok 201 - Each model has the correct scale, needle and red zone in both units
+  ---
+  duration_ms: 241.2545
+  type: 'test'
+  ...
+# Subtest: HUD follows all villages, viaducts, lift, trial opponent and route jumps with a bounded chart cache
+ok 202 - HUD follows all villages, viaducts, lift, trial opponent and route jumps with a bounded chart cache
+  ---
+  duration_ms: 455.4221
+  type: 'test'
+  ...
+# Subtest: Menus restore selection and keep controller settings, paint, units and view across reopening
+ok 203 - Menus restore selection and keep controller settings, paint, units and view across reopening
+  ---
+  duration_ms: 234.8383
+  type: 'test'
+  ...
+# Subtest: The route map starts SKYISMS and returns to Passo Sera
+ok 204 - The route map starts SKYISMS and returns to Passo Sera
+  ---
+  duration_ms: 73.385
+  type: 'test'
+  ...
+# Subtest: Settings apply and persist every draw distance and return to automatic resolution
+ok 205 - Settings apply and persist every draw distance and return to automatic resolution
+  ---
+  duration_ms: 193.7872
+  type: 'test'
+  ...
+# Subtest: Adaptive Ultra keeps the long view in motion and returns to a full sample for photos
+ok 206 - Adaptive Ultra keeps the long view in motion and returns to a full sample for photos
+  ---
+  duration_ms: 88.2963
+  type: 'test'
+  ...
+# Subtest: Throttle, side looks and paused state never leak across a menu change
+ok 207 - Throttle, side looks and paused state never leak across a menu change
+  ---
+  duration_ms: 49.5551
+  type: 'test'
+  ...
+# Subtest: Time trial rules, leaving the trial and the finish menu remain functional
+ok 208 - Time trial rules, leaving the trial and the finish menu remain functional
+  ---
+  duration_ms: 43.4995
+  type: 'test'
+  ...
+# Subtest: The timing board shows the correct sectors, keeps the old rival and restores best sectors
+ok 209 - The timing board shows the correct sectors, keeps the old rival and restores best sectors
+  ---
+  duration_ms: 65.5325
+  type: 'test'
+  ...
+# Subtest: Saved drives resume at rest without overriding the car, time trials or a newer preference
+ok 210 - Saved drives resume at rest without overriding the car, time trials or a newer preference
+  ---
+  duration_ms: 39.1752
+  type: 'test'
+  ...
+# Subtest: The paddle setting handles both keyboard and controller and keeps rear view available
+ok 211 - The paddle setting handles both keyboard and controller and keeps rear view available
+  ---
+  duration_ms: 75.9789
+  type: 'test'
+  ...
+# Subtest: The three garage orders persist independently, with both directions and per-car restoration
+ok 212 - The three garage orders persist independently, with both directions and per-car restoration
+  ---
+  duration_ms: 128.7247
+  type: 'test'
+  ...
+# Subtest: Paint, trim and wheel preferences reject malformed storage fields
+ok 213 - Paint, trim and wheel preferences reject malformed storage fields
+  ---
+  duration_ms: 9.0343
+  type: 'test'
+  ...
+# Subtest: The photo camera keeps its aperture and subject while cycling views
+ok 214 - The photo camera keeps its aperture and subject while cycling views
+  ---
+  duration_ms: 26.7186
+  type: 'test'
+  ...
+# Subtest: A critical hit uses the free-drive camera, can be skipped, and respects reduced motion
+ok 215 - A critical hit uses the free-drive camera, can be skipped, and respects reduced motion
+  ---
+  duration_ms: 37.5005
+  type: 'test'
+  ...
+# Subtest: Every scenic start opens a real point on the uninterrupted road and preserves the current car
+ok 216 - Every scenic start opens a real point on the uninterrupted road and preserves the current car
+  ---
+  duration_ms: 229.7847
+  type: 'test'
+  ...
+# Subtest: The race grid, event locks, standings and transition to free drive work with the real physics state
+ok 217 - The race grid, event locks, standings and transition to free drive work with the real physics state
+  ---
+  duration_ms: 231.0041
+  type: 'test'
+  ...
+# Subtest: Finishing a race distinguishes times from distance left and cannot overwrite a trial result
+ok 218 - Finishing a race distinguishes times from distance left and cannot overwrite a trial result
+  ---
+  duration_ms: 21.0215
+  type: 'test'
+  ...
+# Subtest: Minimal instruments and the accessible speed text survive camera changes and reloads
+ok 219 - Minimal instruments and the accessible speed text survive camera changes and reloads
+  ---
+  duration_ms: 24.0832
+  type: 'test'
+  ...
+# Subtest: Photo starts inside the selected car, protects an exposure and restores the live view
+ok 220 - Photo starts inside the selected car, protects an exposure and restores the live view
+  ---
+  duration_ms: 25.6325
+  type: 'test'
+  ...
+# Subtest: The puncture indicator locates all four corners, separates the warning from the action and clears after repair
+ok 221 - The puncture indicator locates all four corners, separates the warning from the action and clears after repair
+  ---
+  duration_ms: 62.6802
+  type: 'test'
+  ...
+# Subtest: Headlamp, tail and puddle brightness follow a change of pooled vehicle ownership
+ok 222 - Headlamp, tail and puddle brightness follow a change of pooled vehicle ownership
+  ---
+  duration_ms: 5.7101
+  type: 'test'
+  ...
+# Subtest: Corsa 6S covers each projector and brake guide without crossing the seal
+ok 223 - Corsa 6S covers each projector and brake guide without crossing the seal
+  ---
+  duration_ms: 334.2359
+  type: 'test'
+  ...
+# 1184 front and 2092 rear samples, minimum 6.25 mm, projector 26.44 mm
+# Subtest: Falco R covers each projector and brake guide without crossing the seal
+ok 224 - Falco R covers each projector and brake guide without crossing the seal
+  ---
+  duration_ms: 103.3285
+  type: 'test'
+  ...
+# 1200 front and 862 rear samples, minimum 4.83 mm, projector 20.58 mm
+# Subtest: Strale 82 covers each projector and brake guide without crossing the seal
+ok 225 - Strale 82 covers each projector and brake guide without crossing the seal
+  ---
+  duration_ms: 346.6405
+  type: 'test'
+  ...
+# 732 front and 4162 rear samples, minimum 6.83 mm, projector 10.34 mm
+# Subtest: One exterior draw preserves the body mask, follows the sprung shell and trims the chase view
+ok 226 - One exterior draw preserves the body mask, follows the sprung shell and trims the chase view
+  ---
+  duration_ms: 23.9602
+  type: 'test'
+  ...
+# Subtest: Unmodified glass disappears on a panel strike and returns only on repair
+ok 227 - Unmodified glass disappears on a panel strike and returns only on repair
+  ---
+  duration_ms: 486.6794
+  type: 'test'
+  ...
+# Subtest: Four original blade masks retain distinct profiles, veins and wax pores
+ok 228 - Four original blade masks retain distinct profiles, veins and wax pores
+  ---
+  duration_ms: 20.4987
+  type: 'test'
+  ...
+# Subtest: Settled blades follow the indexed road triangles within millimetres on both sides
+ok 229 - Settled blades follow the indexed road triangles within millimetres on both sides
+  ---
+  duration_ms: 187.0185
+  type: 'test'
+  ...
+# Subtest: Drifts reach into lanes and avoid edge paint, timing lines, buildings, decks, snow and portals
+ok 230 - Drifts reach into lanes and avoid edge paint, timing lines, buildings, decks, snow and portals
+  ---
+  duration_ms: 120.6608
+  type: 'test'
+  ...
+# Subtest: Cherry blossom zones stop airborne petals but keep roadside litter and ordinary falling leaves
+ok 231 - Cherry blossom zones stop airborne petals but keep roadside litter and ordinary falling leaves
+  ---
+  duration_ms: 55.9068
+  type: 'test'
+  ...
+# Subtest: Passage lifts the same blades at 30 and 120 Hz, with no second launch during exposure samples
+ok 232 - Passage lifts the same blades at 30 and 120 Hz, with no second launch during exposure samples
+  ---
+  duration_ms: 135.3352
+  type: 'test'
+  ...
+# Subtest: Restart and a route cut restore authored litter in the same fixed instance buffers
+ok 233 - Restart and a route cut restore authored litter in the same fixed instance buffers
+  ---
+  duration_ms: 44.5084
+  type: 'test'
+  ...
+# Subtest: The stationary creek camera keeps its foreground litter across a 90 m car pass
+ok 234 - The stationary creek camera keeps its foreground litter across a 90 m car pass
+  ---
+  duration_ms: 4.5284
+  type: 'test'
+  ...
+# Subtest: Aperture samples keep an off-axis focus plane registered at near and far route coordinates
+ok 235 - Aperture samples keep an off-axis focus plane registered at near and far route coordinates
+  ---
+  duration_ms: 165.5844
+  type: 'test'
+  ...
+# Subtest: Deep focus stays at eight subpixel taps, with no lens offset or geometry cost during driving
+ok 236 - Deep focus stays at eight subpixel taps, with no lens offset or geometry cost during driving
+  ---
+  duration_ms: 0.9504
+  type: 'test'
+  ...
+# Subtest: Corsa 6S carries the nominal tyre size between the raised lettering and the mould split
+ok 237 - Corsa 6S carries the nominal tyre size between the raised lettering and the mould split
+  ---
+  duration_ms: 7.1646
+  type: 'test'
+  ...
+# Subtest: Corsa 6S separates all 56 drilled port bevels from the friction track and vented edge
+ok 238 - Corsa 6S separates all 56 drilled port bevels from the friction track and vented edge
+  ---
+  duration_ms: 8.2166
+  type: 'test'
+  ...
+# Subtest: Corsa 6S keeps the lug sockets, centre lock and deep-dish fasteners on the correct casting
+ok 239 - Corsa 6S keeps the lug sockets, centre lock and deep-dish fasteners on the correct casting
+  ---
+  duration_ms: 2.4631
+  type: 'test'
+  ...
+# Subtest: Corsa 6S has continuous sprung liners across both shoulders and the centre of each wheel
+ok 240 - Corsa 6S has continuous sprung liners across both shoulders and the centre of each wheel
+  ---
+  duration_ms: 261.4728
+  type: 'test'
+  ...
+# Subtest: Falco R carries the nominal tyre size between the raised lettering and the mould split
+ok 241 - Falco R carries the nominal tyre size between the raised lettering and the mould split
+  ---
+  duration_ms: 4.476
+  type: 'test'
+  ...
+# Subtest: Falco R separates all 56 drilled port bevels from the friction track and vented edge
+ok 242 - Falco R separates all 56 drilled port bevels from the friction track and vented edge
+  ---
+  duration_ms: 1.2477
+  type: 'test'
+  ...
+# Subtest: Falco R keeps the lug sockets, centre lock and deep-dish fasteners on the correct casting
+ok 243 - Falco R keeps the lug sockets, centre lock and deep-dish fasteners on the correct casting
+  ---
+  duration_ms: 1.0863
+  type: 'test'
+  ...
+# Subtest: Falco R has continuous sprung liners across both shoulders and the centre of each wheel
+ok 244 - Falco R has continuous sprung liners across both shoulders and the centre of each wheel
+  ---
+  duration_ms: 142.2504
+  type: 'test'
+  ...
+# Subtest: Strale 82 carries the nominal tyre size between the raised lettering and the mould split
+ok 245 - Strale 82 carries the nominal tyre size between the raised lettering and the mould split
+  ---
+  duration_ms: 2.7197
+  type: 'test'
+  ...
+# Subtest: Strale 82 separates all 56 drilled port bevels from the friction track and vented edge
+ok 246 - Strale 82 separates all 56 drilled port bevels from the friction track and vented edge
+  ---
+  duration_ms: 1.9605
+  type: 'test'
+  ...
+# Subtest: Strale 82 keeps the lug sockets, centre lock and deep-dish fasteners on the correct casting
+ok 247 - Strale 82 keeps the lug sockets, centre lock and deep-dish fasteners on the correct casting
+  ---
+  duration_ms: 2.0182
+  type: 'test'
+  ...
+# Subtest: Strale 82 has continuous sprung liners across both shoulders and the centre of each wheel
+ok 248 - Strale 82 has continuous sprung liners across both shoulders and the centre of each wheel
+  ---
+  duration_ms: 124.0858
+  type: 'test'
+  ...
+# Subtest: Mirror and traffic wheel draws do not allocate the hero wheelhouse field
+ok 249 - Mirror and traffic wheel draws do not allocate the hero wheelhouse field
+  ---
+  duration_ms: 2.6378
+  type: 'test'
+  ...
+# Subtest: Lake ripples are centred with bounded, independent slope pairs
+ok 250 - Lake ripples are centred with bounded, independent slope pairs
+  ---
+  duration_ms: 39.9944
+  type: 'test'
+  ...
+# Subtest: Each bridge enters the reflection atlas before its first pier and remains through departure
+ok 251 - Each bridge enters the reflection atlas before its first pier and remains through departure
+  ---
+  duration_ms: 2.0785
+  type: 'test'
+  ...
+# Subtest: Moving the cached light preserves a common texel grid across the 24 km course
+ok 252 - Moving the cached light preserves a common texel grid across the 24 km course
+  ---
+  duration_ms: 47.7494
+  type: 'test'
+  ...
+# Subtest: Asymmetric camera reconstruction follows the correct screen ray on every sample
+ok 253 - Asymmetric camera reconstruction follows the correct screen ray on every sample
+  ---
+  duration_ms: 9.663
+  type: 'test'
+  ...
+# Subtest: A shaft in either shadow map samples the identical point in the world
+ok 254 - A shaft in either shadow map samples the identical point in the world
+  ---
+  duration_ms: 4.3022
+  type: 'test'
+  ...
+# Subtest: Temporal history reprojection follows the car independently of the road
+ok 255 - Temporal history reprojection follows the car independently of the road
+  ---
+  duration_ms: 5.7758
+  type: 'test'
+  ...
+# Subtest: The mountain sky stays on its angular ray while the car accelerates, pitches and steers
+ok 256 - The mountain sky stays on its angular ray while the car accelerates, pitches and steers
+  ---
+  duration_ms: 8.6775
+  type: 'test'
+  ...
+# Subtest: The photographic aperture cell shrinks to zero exactly at focus and turns off in live driving
+ok 257 - The photographic aperture cell shrinks to zero exactly at focus and turns off in live driving
+  ---
+  duration_ms: 2.6733
+  type: 'test'
+  ...
+# Subtest: The limiter retains the native frame cadence on slow screens and corrects drift at high refresh
+ok 258 - The limiter retains the native frame cadence on slow screens and corrects drift at high refresh
+  ---
+  duration_ms: 54.2228
+  type: 'test'
+  ...
+# Subtest: Pausing, reopening the page and cutting cameras invalidate the pacing history immediately
+ok 259 - Pausing, reopening the page and cutting cameras invalidate the pacing history immediately
+  ---
+  duration_ms: 0.7812
+  type: 'test'
+  ...
+# Subtest: Auto resolution recovers quality when a 30 Hz cap is being met
+ok 260 - Auto resolution recovers quality when a 30 Hz cap is being met
+  ---
+  duration_ms: 0.8976
+  type: 'test'
+  ...
+# (node:32728) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Only the private host can create a room. Codes and credentials are distinct
+ok 261 - Only the private host can create a room. Codes and credentials are distinct
+  ---
+  duration_ms: 66.2568
+  type: 'test'
+  ...
+# Subtest: Concurrent guest claims, third player lock, confirmation and direct signalling
+ok 262 - Concurrent guest claims, third player lock, confirmation and direct signalling
+  ---
+  duration_ms: 43.4457
+  type: 'test'
+  ...
+# Subtest: Waiting, expiry, replacement, revocation and cleanup are independent of browser clocks
+ok 263 - Waiting, expiry, replacement, revocation and cleanup are independent of browser clocks
+  ---
+  duration_ms: 74.2774
+  type: 'test'
+  ...
+# Subtest: Server rejects oversized payloads, unexpected signals, broken fields, absent provisioning
+ok 264 - Server rejects oversized payloads, unexpected signals, broken fields, absent provisioning
+  ---
+  duration_ms: 28.122
+  type: 'test'
+  ...
+# Subtest: High-rate suspension packets are negotiated only when both releases can read them
+ok 265 - High-rate suspension packets are negotiated only when both releases can read them
+  ---
+  duration_ms: 38.1046
+  type: 'test'
+  ...
+# Subtest: A lost create or join response retries the same seat without requiring a replacement room
+ok 266 - A lost create or join response retries the same seat without requiring a replacement room
+  ---
+  duration_ms: 746.4387
+  type: 'test'
+  ...
+# Subtest: Closing the interface while a create request is in flight leaves no room behind
+ok 267 - Closing the interface while a create request is in flight leaves no room behind
+  ---
+  duration_ms: 7.6605
+  type: 'test'
+  ...

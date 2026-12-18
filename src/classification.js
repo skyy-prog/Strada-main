@@ -1,4 +1,4 @@
-import {lineup,colours} from './motor.js'
+import {vehicleLineup,colours,vehiclePaint} from './motor.js'
 import {raceGrid} from './race.js'
 import {timeStr} from './route.js'
 import {lengthLabel} from './hud.js'
@@ -20,9 +20,9 @@ export function raceTable(s,p){
   return '<table class="lapChart places"><thead><tr><th>Pos</th><th>Driver</th><th>Car</th>'+
     (grid?'':'<th>'+(first.finishTime==null?'Gap':'Result')+'</th>')+'</tr></thead><tbody>'+
     rows.map((r,i)=>{
-      const tint=r.player?p.paints[s.carId]:r.tint
+      const tint=r.player?vehiclePaint(p,s.carId):r.tint
       return '<tr'+(r.player?' class="playerRow"':'')+'><td>'+(i+1)+'</td><th scope="row">'+r.name+'</th>'+
-        '<td><i style="--paint:'+colours[tint][1]+'"></i>'+lineup[r.carId].name+'</td>'+
+        '<td><i style="--paint:'+colours[tint][1]+'"></i>'+vehicleLineup[r.carId].name+'</td>'+
         (grid?'':'<td>'+gap(r)+'</td>')+'</tr>'
     }).join('')+'</tbody></table>'
 }

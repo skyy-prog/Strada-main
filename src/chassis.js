@@ -1,4 +1,4 @@
-import {lineup} from './motor.js'
+import {BIKE_ID,vehicleLineup} from './motor.js'
 import {resetRide,sampleRide} from './ride.js'
 import {stepAero,stepBrakes} from './thermals.js'
 import {bank,clamp,curve,grade,heading,mix,smooth,tunnelShade,LENGTH} from './route.js'
@@ -21,7 +21,10 @@ export const setup=[
     corner:12.4,aero:.000196,delivery:.068,spring:1.115,brakes:.615,lock:.441,boost:.969},
   {wb:2.49,radius:.334,front:.484,height:.528,inertia:1.47,drive:0,
     nose:2.215,tail:2.208,redline:7440,ratios:[82,133,191,243,292,292,292],gears:[250,350,450,550,650,750,850],
-    corner:10.1,aero:.000089,delivery:.235,spring:.873,brakes:.646,lock:.524,boost:.941}
+    corner:10.1,aero:.000089,delivery:.235,spring:.873,brakes:.646,lock:.524,boost:.941},
+  {wb:1.43,radius:.321,front:.49,height:.49,inertia:.72,drive:0,
+    nose:.49,tail:.51,redline:14500,ratios:[84,125,164,198,226,250],gears:[105,154,199,238,270,299],
+    corner:14.8,aero:.00031,delivery:.055,spring:1.42,brakes:.72,lock:.46,boost:1.04}
 ]
 
 export function setRatio(s,snap){
@@ -51,7 +54,7 @@ export function setRatio(s,snap){
   }
   if(next!==s.gear&&(snap||next===-1||s.gear===-1||s.shift<=0)){
     if(!snap&&speed>12&&next>0){
-      const length=next>s.gear?[.151,.092,.243][s.carId]:.126
+      const length=next>s.gear?([.151,.092,.243,.072][s.carId]??.126):.126
       s.shiftFrom=s.gear
       s.shift=s.shiftLength=length
       s.downshift=next<s.gear
@@ -152,7 +155,7 @@ export function resetChassis(s){
     vel:0,sideVel:0,lat:0,yaw:0,rot:0,steer:0,slide:0,angle:0,wheel:0,
     gear:1,rpm:934,shift:0,shiftLength:0,request:0,downshift:false,driveLoad:0,throttle:0,brake:0,hand:0,reverseHold:0,
     brakeLight:0,reverseLight:0,frontWheel:0,rearWheel:0,
-    pitch:0,roll:0,heave:0,shake:0,slip:0,camYaw:0,camRoll:0,lamps:0,
+    pitch:0,roll:0,heave:0,shake:0,slip:0,camYaw:0,camRoll:0,bikeLean:0,lamps:0,
     ax:0,ay:0,normalG:1,abs:0,tcs:0,pitchRate:0,rollRate:0,heaveRate:0,
     scrape:0,grinding:0,damage:0,bodyWear:0,alignment:0,hitTimer:0,contact:null,wrecked:false,wreckTime:0,incident:null,
     curb:0,steerDemand:0,frontSlip:0,rearSlip:0,slipRatio:0,
@@ -165,7 +168,7 @@ export function resetChassis(s){
 // Relative yaw rotates the body from the centreline tangent. Turning on a
 // banked curve changes this tangent even with both wheels pointed straight.
 export function stepChassis(s,input,dt){
-  const cfg=setup[s.carId],car=lineup[s.carId]
+  const cfg=setup[s.carId],car=vehicleLineup[s.carId]
   const auto=s.autopilot,tour=s.assist==='tour'
   const pilot=auto||tour
   const hand=s.wrecked?0:clamp(+input.hand||0,0,1)
@@ -378,6 +381,8 @@ export function suspension(s,dt){
   spring(s,'heave','heaveRate',heave,248,9.5,rate,dt,-.046,.044)
   s.camYaw=damp(s.camYaw,clamp(s.yaw-.39*s.slide,-.623,.623),7.52,dt)
   s.camRoll=damp(s.camRoll,clamp(s.ay*.00107,-.032,.032),5.41,dt)
+  if(s.carId===BIKE_ID)s.bikeLean=damp(s.bikeLean,clamp(atan2(s.ay,GRAVITY)*.78,-.56,.56),8.4,dt)
+  else s.bikeLean=0
   const scrape=s.scrape*.018*sin(s.time*62.9)
   s.shake=s.damage*.064*sin(s.time*82.3)+scrape+ride.vibration
 }

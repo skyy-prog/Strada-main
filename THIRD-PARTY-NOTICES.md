@@ -16,3 +16,6 @@ by tevy, licensed CC0 1.0. Its three optimized GLB LODs are bundled in
 `public/models/`. The KTX2 transcoder files in `public/libs/basis/` are from
 Three.js and are licensed under Apache 2.0; the license is included beside them.
 
+The Veloce R superbike uses the [Sport Motorcycle](https://tevy.dev/models/sport-motorcycle)
+model by tevy, licensed CC0 1.0. Its GLB model is bundled in `public/models/`.
+

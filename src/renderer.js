@@ -23,7 +23,8 @@ import {surfaceMaterials} from './surface.js'
 import {Landscape} from './landscape.js'
 import {corridor} from './road.js'
 import {RoadBands} from './road-bands.js'
-import {vehicleData,Motor,lineup} from './motor.js'
+import {vehicleData,Motor,vehicleLineup,BIKE_ID} from './motor.js'
+import {BikeMotor,loadBikeModel} from './bike.js'
 import {ContactTrails} from './contact-trails.js'
 import {Leaves} from './leaves.js'
 import {Rainfall} from './weather.js'
@@ -126,12 +127,13 @@ export class Renderer {
     this.landscape=new Landscape()
     this.landscape.warm(0)
     let count=0
-    const notify=()=>this.report?.(++count/(surfaceFiles.length+26))
-    const [maps,data,habitat,lite,loam,windTable,sakura]=await Promise.all([
+    const notify=()=>this.report?.(++count/(surfaceFiles.length+27))
+    const [maps,data,habitat,lite,loam,windTable,sakura,bikeModel]=await Promise.all([
       fetchMaps([...surfaceFiles,'botany.webp'],notify,images),
       vehicleData(0).then(v=>{notify();return v}),habitatData(),
       fetchFleet(vehicleData),boscoData().then(t=>{notify();return t}),ondaData().then(t=>{notify();return t}),
-      loadSakuraTrees(this.r).then(t=>{notify();return t})
+      loadSakuraTrees(this.r).then(t=>{notify();return t}),
+      loadBikeModel(this.r).then(t=>{notify();return t})
     ])
     maps.bosco={value:loam}
     maps.onda={value:windTable}
@@ -210,6 +212,7 @@ export class Renderer {
     this.cubeCam.layers.enable(1)
     this.cubeCam.layers.enable(3)
     this.data[0]=data
+    this.bikeModel=bikeModel
     await this.changeCar(0)
     this.setupPost()
     this.resize()
@@ -222,7 +225,32 @@ export class Renderer {
       .finally(()=>this.models.delete(id)))
     return this.models.get(id)
   }
-  async changeCar(id,tint=lineup[id].tint){
+  async changeCar(id,tint=vehicleLineup[id].tint){
+    if(id===BIKE_ID){
+      this.crashes?.reset()
+      this.cockpit?.repair?.()
+      this.car?.removeFromParent()
+      this.reflector?.removeFromParent()
+      let pair=this.garage.get(id)
+      if(!pair){
+        const car=new BikeMotor(this.data[0],this.u,common,tint,this.data[0],this.bikeModel)
+        car.traverse(o=>o.layers.set(2))
+        car.renderOrder=-40
+        const reflector=new BikeMotor(this.data[0],this.u,common,tint,this.data[0],this.bikeModel)
+        reflector.traverse(o=>o.layers.set(8))
+        reflector.renderOrder=-38
+        pair={car,reflector}
+        this.garage.set(id,pair)
+      }
+      this.car=pair.car
+      this.reflector=pair.reflector
+      this.car.setPaint(tint)
+      this.reflector.setPaint(tint)
+      this.scene.add(this.car,this.reflector)
+      this.trails.reset()
+      this.force=true
+      return
+    }
     if(!this.data[id])await this.model(id)
     prepareCoachView(this.data[id])
     this.crashes?.reset()
@@ -375,7 +403,7 @@ export class Renderer {
     this.car.position.copy(roadPoint(d,l,-.00117*l*l+.009))
     this.car.rotation.set(Math.atan(grade(d)),-a,Math.atan(bank(d)),'YXZ')
     const brake=s.brakeLight??s.brake??0,light=Math.max(this.u.under.value,s.lamps||0,this.u.dusk.value*.62,this.u.rainCloud.value*.895)
-    this.car.pose(s.rearWheel??s.wheel??0,s.steer||0,s.pitch||0,s.roll||0,s.heave||0,brake,light,s.reverseLight,s.frontWheel,s.ride,shutter?s:null)
+    this.car.pose(s.rearWheel??s.wheel??0,s.steer||0,s.pitch||0,s.roll||0,s.heave||0,brake,light,s.reverseLight,s.frontWheel,s.ride,shutter?s:null,s.bikeLean||0,vel)
     setCoat(this.car.params,s)
     this.car.updateAero?.(s)
     this.car.updateMatrixWorld()
@@ -384,7 +412,7 @@ export class Renderer {
     buddy.quaternion.copy(this.car.quaternion)
     buddy.params.paintRGB.value.copy(this.car.params.paintRGB.value)
     buddy.params.coachFinish.value.copy(this.car.params.coachFinish.value)
-    buddy.pose(s.rearWheel??s.wheel??0,s.steer||0,s.pitch||0,s.roll||0,s.heave||0,brake,light,s.reverseLight,s.frontWheel,s.ride,shutter?s:null)
+    buddy.pose(s.rearWheel??s.wheel??0,s.steer||0,s.pitch||0,s.roll||0,s.heave||0,brake,light,s.reverseLight,s.frontWheel,s.ride,shutter?s:null,s.bikeLean||0,vel)
     buddy.updateMatrixWorld()
     const u=this.u
     u.playerPos.value.copy(this.car.position);u.playerDir.value.set(Math.sin(a),0,-Math.cos(a))
@@ -464,7 +492,8 @@ export class Renderer {
   positionCamera(s,orbit){
     const {d,l,vel}=s
     const cam=this.camera,aspect=cam.aspect
-    const v=defaultViews[this.camIndex]
+    const view=defaultViews[this.camIndex]
+    const v=this.car?.isBike?{...view,z:view.z*1.16,y:view.y*1.1}:view
     const glance=this.look.enabled&&!orbit
     const cutaway=!orbit&&!glance&&impactView(s)
     this.incident=!!cutaway
